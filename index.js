@@ -20,7 +20,7 @@ bot.start((ctx) => {
     ctx.reply('Welcome! I am your bot. How can I assist you today?',
         Markup.inlineKeyboard([
             [
-                Markup.button.callback('Translate', 'translate'),
+                Markup.button.callback('Translator (ترجمه)', 'translate'),
             ],
             [
                 Markup.button.callback('About Me', 'about_me'),
@@ -45,6 +45,16 @@ bot.action('help_me', (ctx) => {
 bot.action('translate', (ctx) => {
     translate(ctx)
 });
+
+bot.action("google", (ctx) => {
+    ctx.reply("hi ...")
+})
+bot.action("microsoft", (ctx) => {
+    ctx.reply("hi ...")
+})
+bot.action("yandex", (ctx) => {
+    ctx.reply("hi ...")
+})
 
 bot.launch()
 
