@@ -1,11 +1,19 @@
+const { googleDestinationLanguage } = require("../components/buttons");
+
 exports.googleTranslate = (ctx) => {
-    ctx.reply("hi ....")
+    const chatId = ctx.chat.id
+
+    ctx.editMessageText("زبان مورد نظر رو انتخاب کنید", googleDestinationLanguage())
 }
 
 exports.microsoftTranslate = (ctx) => {
-    ctx.reply("hi ....")
+    const chatId = ctx.chat.id
+
+    ctx.editMessageText("زبان مورد نظر رو انتخاب کنید", googleDestinationLanguage())
 }
 
 exports.yandexTranslate = (ctx) => {
-    ctx.reply("hi ....")
+    const chatId = ctx.chat.id
+
+    ctx.editMessageText("زبان مورد نظر رو انتخاب کنید", googleDestinationLanguage())
 }

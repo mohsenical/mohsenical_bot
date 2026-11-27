@@ -2,6 +2,8 @@ const { Telegraf, Markup } = require('telegraf');
 const { SocksProxyAgent } = require('socks-proxy-agent');
 require('dotenv').config();
 
+
+
 const { translate } = require('./src/controllers/translate');
 const { googleTranslate, microsoftTranslate, yandexTranslate } = require('./src/routes/translate');
 
@@ -45,9 +47,7 @@ bot.action('help_me', (ctx) => {
 
 });
 
-bot.action('translate', (ctx) => {
-    translate(ctx)
-});
+bot.action('translate', (ctx) => translate(ctx));
 
 
 
@@ -56,6 +56,13 @@ bot.action("microsoft", microsoftTranslate)
 bot.action("yandex", yandexTranslate)
 
 
+
+bot.action("en", (ctx) => {
+    ctx.editMessageText("en")
+})
+bot.action("fa", (ctx) => {
+    ctx.editMessageText("fa")
+})
 
 
 bot.launch()
