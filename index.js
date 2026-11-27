@@ -1,39 +1,52 @@
 const { Telegraf, Markup } = require('telegraf');
-const { homeMenu } = require('./public/components/inlineKeyboards');
+const { SocksProxyAgent } = require('socks-proxy-agent');
+const { translate } = require('./src/controllers/translate');
+require('dotenv').config();
+
+//*agent
+const agent = new SocksProxyAgent(
+    'socks://10.89.238.123:12334'
+);
 
 //*Token bot
-const bot = new Telegraf("9034051224:AAGB0uvQT5gK_B1XUs9Xb6tbd8byL8EAlL8")
+const bot = new Telegraf(process.env.BOT_TOKEN, {
+    telegram: {
+        agent: agent
+    }
+});
 
 //*start command
 bot.start((ctx) => {
     ctx.reply('Welcome! I am your bot. How can I assist you today?',
-        Markup.inlineKeyboard(
+        Markup.inlineKeyboard([
             [
-                [
-                    Markup.button.callback('Translate', 'translate'),
-                ],
-                [
-                    Markup.button.callback('About Me', 'about_me'),
-                    Markup.button.callback('Help', '/help')
-                ],
-            ]
-        )
+                Markup.button.callback('Translate', 'translate'),
+            ],
+            [
+                Markup.button.callback('About Me', 'about_me'),
+                Markup.button.callback('Help', 'help_me')
+            ],
+        ])
     )
 })
 
-bot.command('about_me', (ctx) => {
+bot.action('about_me', (ctx) => {
     ctx.reply('I am a simple bot created to assist you with various tasks.');
 });
 
-bot.command('help', (ctx) => {
+bot.action('help_me', (ctx) => {
     ctx.reply('Here are some commands you can use:');
     ctx.reply('/start - Start the bot');
     ctx.reply('/about_me - Learn more about the bot');
     ctx.reply('/help - Show this help message');
+
 });
 
-bot.command('translate', (ctx) => {
-    ctx.reply('Please provide the text you would like to translate.');
+bot.action('translate', (ctx) => {
+    translate(ctx)
 });
 
 bot.launch()
+
+process.once('SIGINT', () => bot.stop('SIGINT'));
+process.once('SIGTERM', () => bot.stop('SIGTERM'));
