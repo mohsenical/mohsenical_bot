@@ -9,3 +9,5 @@ client.on('connect', () => {
 client.on('error', (err) => {
     console.error('Redis Error:', err);
 });
+
+module.exports = { client }

@@ -5,9 +5,15 @@ require('dotenv').config();
 
 
 
-const { googleTranslate, microsoftTranslate, yandexTranslate } = require('./src/routes/translate');
 const { translateHandeler } = require('./src/feature');
 const { selectEnginTranslate } = require('./src/components/buttons');
+const {
+    googleTranslate,
+    microsoftTranslate,
+    yandexTranslate,
+    selectFaLanguage,
+    selectEnLanguage
+} = require('./src/routes/translate');
 
 
 //*agent
@@ -39,22 +45,18 @@ bot.action('help_me', (ctx) => {
 
 });
 
-bot.action('translate', (ctx) => translateHandeler(ctx));
+bot.action('translate', (ctx) => translateHandeler);
 
 
 
-bot.action("google", googleTranslate)
-bot.action("microsoft", microsoftTranslate)
-bot.action("yandex", yandexTranslate)
+bot.action("google", (ctx) => googleTranslate(ctx))
+bot.action("microsoft", (ctx) => microsoftTranslate(ctx))
+bot.action("yandex", (ctx) => yandexTranslate(ctx))
 
 
 
-bot.action("en", (ctx) => {
-    ctx.editMessageText("en")
-})
-bot.action("fa", (ctx) => {
-    ctx.editMessageText("fa")
-})
+bot.action("fa", (ctx) => selectFaLanguage(ctx))
+bot.action("en", (ctx) => selectEnLanguage(ctx))
 
 
 bot.launch()
