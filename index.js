@@ -7,14 +7,22 @@ require('dotenv').config();
 
 const { translateHandeler } = require('./src/feature');
 const { showMenuStartBot } = require('./src/components/buttons');
+
+const { selectSourseLanguage, selectTargetLanguage } = require('./src/utils/modulesActions');
+
 const {
-    googleTranslate,
-    microsoftTranslate,
-    yandexTranslate,
-    selectFaLanguage,
-    selectLanguage,
+    googleTranslateEngin,
+    microsoftTranslateEngin,
+    yandexTranslateEngin,
+    SourseLanguageHandeler,
+    TargetLanguageHandeler,
     userText
 } = require('./src/routes/translate');
+
+
+
+
+
 
 
 //*agent
@@ -50,14 +58,20 @@ bot.action('translate', (ctx) => translateHandeler(ctx));
 
 
 
-bot.action("google", (ctx) => googleTranslate(ctx))
-bot.action("microsoft", (ctx) => microsoftTranslate(ctx))
-bot.action("yandex", (ctx) => yandexTranslate(ctx))
+
+bot.action("google", (ctx) => googleTranslateEngin(ctx))
+bot.action("microsoft", (ctx) => microsoftTranslateEngin(ctx))
+bot.action("yandex", (ctx) => yandexTranslateEngin(ctx))
+
+
+bot.action("fa_Source", (ctx) => SourseLanguageHandeler(ctx))
+bot.action("en_Source", (ctx) => SourseLanguageHandeler(ctx))
 
 
 
-bot.action("fa", (ctx) => selectLanguage(ctx))
-bot.action("en", (ctx) => selectLanguage(ctx))
+
+bot.action("fa_Target", (ctx) => TargetLanguageHandeler(ctx))
+bot.action("en_Target", (ctx) => TargetLanguageHandeler(ctx))
 
 
 

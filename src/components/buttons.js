@@ -24,47 +24,31 @@ const selectEnginTranslate = () => {
     ])
 }
 
-const googleDestinationLanguage = () => {
+const SourceLanguage = () => {
     return Markup.inlineKeyboard([
         [
-            Markup.button.callback("فارسی", "fa"),
-            Markup.button.callback("انگلیسی", "en"),
+            Markup.button.callback("فارسی", "fa_Source"),
+            Markup.button.callback("انگلیسی", "en_Source"),
+        ],
+        [
+            Markup.button.callback("عربی", "en_Source"),
         ]
     ])
 }
 
-const microsoftDestinationLanguage = () => {
+const TargetLanguage = () => {
     return Markup.inlineKeyboard([
         [
-            Markup.button.callback("فارسی", "fa"),
-            Markup.button.callback("انگلیسی", "en"),
-        ],
-        [
-            Markup.button.callback("عربی", "fa"),
+            Markup.button.callback("فارسی", "fa_Target"),
+            Markup.button.callback("انگلیسی", "en_Target"),
         ],
     ])
 }
-
-
-const yandexDestinationLanguage = () => {
-    return Markup.inlineKeyboard([
-        [
-            Markup.button.callback("فارسی", "fa"),
-            Markup.button.callback("انگلیسی", "en"),
-        ],
-        [
-            Markup.button.callback("پرتقالی", "fa"),
-            Markup.button.callback("عربی", "en"),
-        ],
-    ])
-}
-
-
 
 module.exports = {
-    googleDestinationLanguage,
     showMenuStartBot,
     selectEnginTranslate,
-    microsoftDestinationLanguage,
-    yandexDestinationLanguage
+    SourceLanguage,
+    TargetLanguage
+
 }
