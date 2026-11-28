@@ -6,7 +6,7 @@ require('dotenv').config();
 
 
 const { translateHandeler } = require('./src/feature');
-const { selectEnginTranslate } = require('./src/components/buttons');
+const { showMenuStartBot } = require('./src/components/buttons');
 const {
     googleTranslate,
     microsoftTranslate,
@@ -30,7 +30,7 @@ const bot = new Telegraf(process.env.BOT_TOKEN, {
 
 //*start command
 bot.start((ctx) => {
-    ctx.reply('Welcome! I am your bot. How can I assist you today?', selectEnginTranslate())
+    ctx.reply('Welcome! I am your bot. How can I assist you today?', showMenuStartBot())
 })
 
 bot.action('about_me', (ctx) => {
@@ -45,7 +45,7 @@ bot.action('help_me', (ctx) => {
 
 });
 
-bot.action('translate', (ctx) => translateHandeler);
+bot.action('translate', (ctx) => translateHandeler(ctx));
 
 
 

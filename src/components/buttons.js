@@ -15,11 +15,11 @@ const showMenuStartBot = () => {
 const selectEnginTranslate = () => {
     return Markup.inlineKeyboard([
         [
-            Markup.button.callback("ترجمه با Google", "google"),
-            Markup.button.callback("ترجمه با Microsoft", "microsoft")
+            Markup.button.callback("ترجمه با Google (🌐)", "google"),
+            Markup.button.callback("ترجمه با Microsoft (🌐)", "microsoft")
         ],
         [
-            Markup.button.callback("ترجمه با Yandex", "yandex")
+            Markup.button.callback("ترجمه با Yandex (🌐)", "yandex")
         ]
     ])
 }
