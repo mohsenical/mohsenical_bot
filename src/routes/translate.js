@@ -15,3 +15,9 @@ exports.yandexTranslate = (ctx) => enginTranslateModules(ctx, client, "زبان 
 
 exports.selectLanguage = (ctx) => selectLangModules(ctx, client, "متن را وارد کنید ...")
 
+exports.userText = (ctx) => {
+    const userText = ctx.message.text;
+
+    ctx.reply(`متن دریافتی: ${userText}`);
+}
+
