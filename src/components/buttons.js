@@ -33,5 +33,38 @@ const googleDestinationLanguage = () => {
     ])
 }
 
+const microsoftDestinationLanguage = () => {
+    return Markup.inlineKeyboard([
+        [
+            Markup.button.callback("فارسی", "fa"),
+            Markup.button.callback("انگلیسی", "en"),
+        ],
+        [
+            Markup.button.callback("عربی", "fa"),
+        ],
+    ])
+}
 
-module.exports = { googleDestinationLanguage, showMenuStartBot, selectEnginTranslate }
+
+const yandexDestinationLanguage = () => {
+    return Markup.inlineKeyboard([
+        [
+            Markup.button.callback("فارسی", "fa"),
+            Markup.button.callback("انگلیسی", "en"),
+        ],
+        [
+            Markup.button.callback("پرتقالی", "fa"),
+            Markup.button.callback("عربی", "en"),
+        ],
+    ])
+}
+
+
+
+module.exports = {
+    googleDestinationLanguage,
+    showMenuStartBot,
+    selectEnginTranslate,
+    microsoftDestinationLanguage,
+    yandexDestinationLanguage
+}

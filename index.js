@@ -12,7 +12,7 @@ const {
     microsoftTranslate,
     yandexTranslate,
     selectFaLanguage,
-    selectEnLanguage
+    selectLanguage
 } = require('./src/routes/translate');
 
 
@@ -55,8 +55,8 @@ bot.action("yandex", (ctx) => yandexTranslate(ctx))
 
 
 
-bot.action("fa", (ctx) => selectFaLanguage(ctx))
-bot.action("en", (ctx) => selectEnLanguage(ctx))
+bot.action("fa", (ctx) => selectLanguage(ctx))
+bot.action("en", (ctx) => selectLanguage(ctx))
 
 
 bot.launch()
