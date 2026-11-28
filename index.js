@@ -5,8 +5,9 @@ require('dotenv').config();
 
 
 
-const { translate } = require('./src/controllers/Feature');
 const { googleTranslate, microsoftTranslate, yandexTranslate } = require('./src/routes/translate');
+const { translateHandeler } = require('./src/feature');
+const { selectEnginTranslate } = require('./src/components/buttons');
 
 
 //*agent
@@ -23,16 +24,7 @@ const bot = new Telegraf(process.env.BOT_TOKEN, {
 
 //*start command
 bot.start((ctx) => {
-    ctx.reply('Welcome! I am your bot. How can I assist you today?',
-        Markup.inlineKeyboard([
-            [
-                Markup.button.callback('Translator (ترجمه)', 'translate'),
-            ],
-            [
-                Markup.button.callback('About Me', 'about_me'),
-                Markup.button.callback('Help', 'help_me')
-            ],
-        ]))
+    ctx.reply('Welcome! I am your bot. How can I assist you today?', selectEnginTranslate())
 })
 
 bot.action('about_me', (ctx) => {
@@ -47,7 +39,7 @@ bot.action('help_me', (ctx) => {
 
 });
 
-bot.action('translate', (ctx) => translate(ctx));
+bot.action('translate', (ctx) => translateHandeler(ctx));
 
 
 
