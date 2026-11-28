@@ -1,5 +1,29 @@
 const { Markup } = require("telegraf")
 
+const showMenuStartBot = () => {
+    return Markup.inlineKeyboard([
+        [
+            Markup.button.callback('Translator (ترجمه)', 'translate'),
+        ],
+        [
+            Markup.button.callback('About Me', 'about_me'),
+            Markup.button.callback('Help', 'help_me')
+        ],
+    ])
+}
+
+const selectEnginTranslate = () => {
+    return Markup.inlineKeyboard([
+        [
+            Markup.button.callback("ترجمه با Google", "google"),
+            Markup.button.callback("ترجمه با Microsoft", "microsoft")
+        ],
+        [
+            Markup.button.callback("ترجمه با Yandex", "yandex")
+        ]
+    ])
+}
+
 const googleDestinationLanguage = () => {
     return Markup.inlineKeyboard([
         [
@@ -10,4 +34,4 @@ const googleDestinationLanguage = () => {
 }
 
 
-module.exports = { googleDestinationLanguage }
+module.exports = { googleDestinationLanguage, showMenuStartBot, selectEnginTranslate }

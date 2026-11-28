@@ -1,10 +1,11 @@
 const { Telegraf, Markup } = require('telegraf');
 const { SocksProxyAgent } = require('socks-proxy-agent');
+const client = require("./src/servers/redis")
 require('dotenv').config();
 
 
 
-const { translate } = require('./src/controllers/translate');
+const { translate } = require('./src/controllers/Feature');
 const { googleTranslate, microsoftTranslate, yandexTranslate } = require('./src/routes/translate');
 
 
@@ -31,8 +32,7 @@ bot.start((ctx) => {
                 Markup.button.callback('About Me', 'about_me'),
                 Markup.button.callback('Help', 'help_me')
             ],
-        ])
-    )
+        ]))
 })
 
 bot.action('about_me', (ctx) => {
