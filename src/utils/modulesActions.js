@@ -12,9 +12,6 @@ const selectLangModules = (ctx, client, message) => {
     const chatId = ctx.chat.id
     const command = ctx.callbackQuery.data
 
-    console.log(command);
-
-
     client.set(`user:${chatId}:lang`, command)
 
     return ctx.editMessageText(message)
