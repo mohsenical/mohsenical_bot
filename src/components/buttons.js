@@ -9,6 +9,10 @@ const showMenuStartBot = () => {
             Markup.button.callback('About Me', 'about_me'),
             Markup.button.callback('Help', 'help_me')
         ],
+        [
+
+            Markup.button.callback('کار با ربات', 'bot_Guide')
+        ]
     ])
 }
 
@@ -45,10 +49,19 @@ const TargetLanguage = () => {
     ])
 }
 
+const backButtons = () => {
+    return Markup.inlineKeyboard([
+        [
+            Markup.button.callback("برگشت", "translate"),
+            Markup.button.callback("بیشتر بخوانید", "bot_Guide"),
+        ],
+    ])
+}
+
 module.exports = {
     showMenuStartBot,
     selectEnginTranslate,
     SourceLanguage,
-    TargetLanguage
-
+    TargetLanguage,
+    backButtons
 }

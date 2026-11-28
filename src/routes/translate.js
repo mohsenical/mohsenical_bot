@@ -1,6 +1,6 @@
 const { client } = require("../servers/redis");
 
-const { SourceLanguage, TargetLanguage } = require("../components/buttons");
+const { SourceLanguage, TargetLanguage, backButtons } = require("../components/buttons");
 const { selectEnginTranslate, selectSourseLanguage, selectTargetLanguage } = require("../utils/modulesActions");
 
 
@@ -32,22 +32,20 @@ exports.userText = async (ctx) => {
             });
         };
 
-        const [lang, action] = await Promise.all([
-            getRedisValue(`user:${chatId}:lang`),
-            getRedisValue(`user:${chatId}:action`)
+        const [action, sourseLang, TargetLang] = await Promise.all([
+            getRedisValue(`user:${chatId}:action`),
+            getRedisValue(`user:${chatId}:sourseLang`),
+            getRedisValue(`user:${chatId}:targetLang`)
         ]);
 
-        const data = {
-            source: "fa",
-            target: lang,
-            text: userText
-        }
+        console.log(action, sourseLang, TargetLang);
+
 
         // const result = await translateFetched()
 
 
     } catch (err) {
-        console.error("REDIS ERROR:", err);
+        console.error("ERROR: ", err);
     }
 
     return ctx.reply("تست دریافت شد");

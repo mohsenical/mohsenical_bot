@@ -46,17 +46,19 @@ bot.action('about_me', (ctx) => {
     ctx.reply('I am a simple bot created to assist you with various tasks.');
 });
 
+
 bot.action('help_me', (ctx) => {
     ctx.reply('Here are some commands you can use:');
     ctx.reply('/start - Start the bot');
     ctx.reply('/about_me - Learn more about the bot');
     ctx.reply('/help - Show this help message');
+});
 
+bot.action('bot_Guide', (ctx) => {
+    ctx.reply('راهنمای بات');
 });
 
 bot.action('translate', (ctx) => translateHandeler(ctx));
-
-
 
 
 bot.action("google", (ctx) => googleTranslateEngin(ctx))
