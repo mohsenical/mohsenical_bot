@@ -30,7 +30,7 @@ async function redisConnection() {
     }
 }
 
-// redisConnection()
+redisConnection()
 
 const bot = new Telegraf(process.env.BOT_TOKEN);
 
