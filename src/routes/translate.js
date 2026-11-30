@@ -7,16 +7,16 @@ const { translateFetched } = require("../utils/fetched");
 
 
 //* start code...
-const googleTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید ()", SourceLanguage())
+const googleTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید (🌐)", SourceLanguage())
 
-const microsoftTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید ()", SourceLanguage())
+const microsoftTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید (🌐)", SourceLanguage())
 
-const yandexTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید ()", SourceLanguage())
+const yandexTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید (🌐)", SourceLanguage())
 
 
 
-const sourseLanguageHandeler = (ctx) => selectSourseLanguage(ctx, "زبان مقصد را انتخاب کنید ()", TargetLanguage())
-const targetLanguageHandeler = (ctx) => selectTargetLanguage(ctx, "متن را وارد کنید ... ()")
+const sourseLanguageHandeler = (ctx) => selectSourseLanguage(ctx, "زبان مقصد را انتخاب کنید (🎯)", TargetLanguage())
+const targetLanguageHandeler = (ctx) => selectTargetLanguage(ctx, "متن را وارد کنید ... (✍️)")
 
 
 const userText = async (ctx) => {
