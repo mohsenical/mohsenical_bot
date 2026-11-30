@@ -7,15 +7,15 @@ const { translateFetched } = require("../utils/fetched");
 
 
 //* start code...
-exports.googleTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان فعلی رو انتخاب کنید", SourceLanguage())
+exports.googleTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید", SourceLanguage())
 
-exports.microsoftTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان فعلی رو انتخاب کنید", SourceLanguage())
+exports.microsoftTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید", SourceLanguage())
 
-exports.yandexTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان فعلی رو انتخاب کنید", SourceLanguage())
+exports.yandexTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید", SourceLanguage())
 
 
 
-exports.SourseLanguageHandeler = (ctx) => selectSourseLanguage(ctx, "زبان هدف را انتخاب کنید", TargetLanguage())
+exports.SourseLanguageHandeler = (ctx) => selectSourseLanguage(ctx, "زبان مقصد را انتخاب کنید", TargetLanguage())
 exports.TargetLanguageHandeler = (ctx) => selectTargetLanguage(ctx, "متن را وارد کنید ...")
 
 
@@ -47,14 +47,17 @@ exports.userText = async (ctx) => {
 
         const result = await translateFetched(ctx, engin, dataToTranslate);
 
-        console.log();
+        console.log("message: ", result.message);
+        console.log("result: ", result);
 
 
-        if (result.status !== 200) {
+        if (result.status === 200) {
             return ctx.reply(
                 `متن ترجمه‌شده:\n\n${result.result}`,
                 backButtons()
             );
+        } else {
+            return ctx.reply(`خطا: ${result.message}`, backButtons());
         }
 
     } catch (err) {

@@ -7,11 +7,9 @@ const showMenuStartBot = () => {
         ],
         [
             Markup.button.callback('About Me', 'about_me'),
-            Markup.button.callback('Help', 'help_me')
+            Markup.button.callback('راهنمای ربات', 'help_me')
         ],
-        [
-            Markup.button.callback('کار با ربات', 'bot_Guide')
-        ],
+
     ])
 }
 
@@ -32,9 +30,27 @@ const SourceLanguage = () => {
         [
             Markup.button.callback("فارسی", "fa_Source"),
             Markup.button.callback("انگلیسی", "en_Source"),
+            Markup.button.callback("عربی", "ar_Source"),
         ],
         [
-            Markup.button.callback("عربی", "en_Source"),
+            Markup.button.callback("پرتغالی", "pt_Source"),
+            Markup.button.callback("فرانسوی", "fr_Source"),
+            Markup.button.callback("آلمانی", "de_Source"),
+        ],
+        [
+            Markup.button.callback("اسپانیایی", "es_Source"),
+            Markup.button.callback("روسی", "ru_Source"),
+            Markup.button.callback("ایتالیایی", "it_Source"),
+        ],
+        [
+            Markup.button.callback("چینی", "zh_Source"),
+            Markup.button.callback("ژاپنی", "ja_Source"),
+            Markup.button.callback("کره‌ای", "ko_Source"),
+        ],
+        [
+            Markup.button.callback("هندی", "hi_Source"),
+            Markup.button.callback("ترکی", "tr_Source"),
+            Markup.button.callback("هلندی", "nl_Source"),
         ]
     ])
 }
@@ -44,7 +60,28 @@ const TargetLanguage = () => {
         [
             Markup.button.callback("فارسی", "fa_Target"),
             Markup.button.callback("انگلیسی", "en_Target"),
+            Markup.button.callback("عربی", "ar_Target"),
         ],
+        [
+            Markup.button.callback("پرتغالی", "pt_Target"),
+            Markup.button.callback("فرانسوی", "fr_Target"),
+            Markup.button.callback("آلمانی", "de_Target"),
+        ],
+        [
+            Markup.button.callback("اسپانیایی", "es_Target"),
+            Markup.button.callback("روسی", "ru_Target"),
+            Markup.button.callback("ایتالیایی", "it_Target"),
+        ],
+        [
+            Markup.button.callback("چینی", "zh_Target"),
+            Markup.button.callback("ژاپنی", "ja_Target"),
+            Markup.button.callback("کره‌ای", "ko_Target"),
+        ],
+        [
+            Markup.button.callback("هندی", "hi_Target"),
+            Markup.button.callback("ترکی", "tr_Target"),
+            Markup.button.callback("هلندی", "nl_Target"),
+        ]
     ])
 }
 
