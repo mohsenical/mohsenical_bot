@@ -1,6 +1,4 @@
-
 require('dotenv').config();
-
 const { Telegraf } = require('telegraf');
 
 const { translateHandeler } = require('./feature');
@@ -14,6 +12,25 @@ const {
     targetLanguageHandeler,
     userText
 } = require('./routes/translate');
+
+// Redis Client
+const { client } = require("./src/servers/redis");
+
+async function redisConnection() {
+    try {
+        await client.set("foo", "bar");
+
+        const result = await client.get("foo");
+
+        console.log("Redis Connected Successfully!");
+        console.log("Result:", result);
+
+    } catch (error) {
+        console.error("Redis Error:", error);
+    }
+}
+
+redisConnection()
 
 const bot = new Telegraf(process.env.BOT_TOKEN);
 

@@ -1,9 +1,9 @@
-import { Redis } from '@upstash/redis'
 
-const redis = new Redis({
-    url: 'https://poetic-anchovy-230283.upstash.io',
-    token: 'gQAAAAAAA4OLAAIgcDI0OWRhYzA3ZWJiZDk0NTM0YTBiOTMzNjQxOGQzNWI2MA',
-})
+const { Redis } = require("@upstash/redis");
 
-await redis.set("foo", "bar");
-await redis.get("foo");
+const client = new Redis({
+    url: process.env.UPSTASH_REDIS_REST_URL,
+    token: process.env.UPSTASH_REDIS_REST_TOKEN
+});
+
+module.exports = { client };
