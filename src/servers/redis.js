@@ -1,13 +1,8 @@
-const redis = require('redis');
+import { Redis } from '@upstash/redis'
+const redis = new Redis({
+    url: 'https://poetic-anchovy-230283.upstash.io',
+    token: 'gQAAAAAAA4OLAAIgcDI0OWRhYzA3ZWJiZDk0NTM0YTBiOTMzNjQxOGQzNWI2MA',
+})
 
-const client = redis.createClient(6379, '127.0.0.1');
-
-client.on('connect', () => {
-    console.log('Redis Connected Successfully!');
-});
-
-client.on('error', (err) => {
-    console.error('Redis Error:', err);
-});
-
-module.exports = { client }
+await redis.set("foo", "bar");
+await redis.get("foo");

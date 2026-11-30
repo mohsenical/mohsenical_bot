@@ -1,72 +1,75 @@
+
 const { client } = require("../servers/redis");
 
 const { SourceLanguage, TargetLanguage, backButtons } = require("../components/buttons");
-const { selectEnginTranslate, selectSourseLanguage, selectTargetLanguage } = require("../utils/modulesActions");
+
+const {
+    selectEnginTranslate,
+    selectSourseLanguage,
+    selectTargetLanguage
+} = require("../utils/modulesActions");
+
 const { translateFetched } = require("../utils/fetched");
 
+// Translation Engines
+const googleTranslateEngin = (ctx) =>
+    selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید (🌐)", SourceLanguage());
 
+const microsoftTranslateEngin = (ctx) =>
+    selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید (🌐)", SourceLanguage());
 
-//* start code...
-const googleTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید (🌐)", SourceLanguage())
+const yandexTranslateEngin = (ctx) =>
+    selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید (🌐)", SourceLanguage());
 
-const microsoftTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید (🌐)", SourceLanguage())
+// Language Handlers
+const sourseLanguageHandeler = (ctx) =>
+    selectSourseLanguage(ctx, client, "زبان مقصد را انتخاب کنید (🎯)", TargetLanguage());
 
-const yandexTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید (🌐)", SourceLanguage())
+const targetLanguageHandeler = (ctx) =>
+    selectTargetLanguage(ctx, client, "متن را وارد کنید ... (✍️)");
 
-
-
-const sourseLanguageHandeler = (ctx) => selectSourseLanguage(ctx, "زبان مقصد را انتخاب کنید (🎯)", TargetLanguage())
-const targetLanguageHandeler = (ctx) => selectTargetLanguage(ctx, "متن را وارد کنید ... (✍️)")
-
-
+// User Text
 const userText = async (ctx) => {
     try {
         const userText = ctx.message.text;
-        const chatId = ctx.chat.id
-
-        const getRedisValue = (key) => {
-            return new Promise((resolve, reject) => {
-                client.get(key, (err, value) => {
-                    if (err) return reject(err);
-                    resolve(value);
-                });
-            });
-        };
+        const chatId = ctx.chat.id;
 
         const [engin, sourseLang, TargetLang] = await Promise.all([
-            getRedisValue(`user:${chatId}:action`),
-            getRedisValue(`user:${chatId}:sourseLang`),
-            getRedisValue(`user:${chatId}:targetLang`)
+            client.get(`user:${chatId}:action`),
+            client.get(`user:${chatId}:sourseLang`),
+            client.get(`user:${chatId}:targetLang`)
         ]);
+
+        if (!engin || !sourseLang || !TargetLang) {
+            return ctx.reply("لطفاً ابتدا موتور ترجمه و زبان‌های موردنظر را انتخاب کنید.", backButtons());
+        }
 
         const dataToTranslate = {
             source: sourseLang.split("_")[0],
             target: TargetLang.split("_")[0],
             text: userText
-        }
+        };
 
-        const result = await translateFetched(ctx, engin, dataToTranslate);
-
-        console.log("message: ", result.message);
-        console.log("result: ", result);
-
+        const result = await translateFetched(engin, dataToTranslate);
 
         if (result.status === 200) {
             return ctx.reply(
                 `متن ترجمه‌شده:\n\n${result.result}`,
                 backButtons()
             );
-        } else {
-            return ctx.reply(`خطا: ${result.message}`, backButtons());
         }
 
+        return ctx.reply(`خطا: ${result.message}`, backButtons());
+
     } catch (err) {
-        console.error("ERROR: ", err);
+        console.error("Translation Error:", err);
+
+        return ctx.reply(
+            "متأسفانه خطایی در پردازش درخواست رخ داد.",
+            backButtons()
+        );
     }
-
-
-    // await translateFetched()
-}
+};
 
 module.exports = {
     googleTranslateEngin,
@@ -75,4 +78,4 @@ module.exports = {
     sourseLanguageHandeler,
     targetLanguageHandeler,
     userText
-}
+};
