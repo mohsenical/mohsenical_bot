@@ -8,6 +8,4 @@ const { Telegraf } = require("telegraf")
 
 const bot = new Telegraf(process.env.BOT_TOKEN)
 
-module.exports = (req, res) => {
-    res.status(200).send("Telegraf initalized successfully !!")
-}
+module.exports = webhookCallback(bot, 'http');
