@@ -1,95 +1,85 @@
-<h1 align="center"> Mohsenical_bot </h1>
 
-<h3 align="center">Your Smart Digital Assistant 🚀</h3><p align="center">
+# 🤖 MOHSENICAL BOT
+
+<h3 align="center">Your Smart Digital Assistant 🚀</h3>
+
+<p align="center">
   <b>یک ربات، دنیایی از امکانات!</b>
-</p>---
+</p>
 
-✨ درباره پروژه
+<p align="center">
+  <a href="https://t.me/mohsenical_bot">
+    <img src="https://img.shields.io/badge/🚀_START_BOT-Open_in_Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Start Bot">
+  </a>
+</p>
 
-MOHSENICAL BOT یک ربات تلگرامی چندمنظوره است که با هدف ارائه ابزارها و قابلیت‌های کاربردی در محیطی ساده، سریع و هوشمند توسعه داده شده است.
+---
 
-این ربات فراتر از یک مترجم ساده است و تلاش می‌کند مجموعه‌ای از امکانات مفید را در اختیار کاربران قرار دهد.
+## ✨ About
 
-🚀 قابلیت‌ها
+**MOHSENICAL BOT** یک دستیار تلگرامی چندمنظوره است که مجموعه‌ای از ابزارها و قابلیت‌های کاربردی را در محیطی ساده و سریع ارائه می‌دهد.
+
+## 🚀 Features
 
 - 🌍 ترجمه متن به زبان‌های مختلف
-- 🔤 پشتیبانی از زبان‌های متعدد
-- 🌐 استفاده از موتورهای ترجمه Google، Microsoft و Yandex
-- ⚡ رابط کاربری ساده و تعاملی
-- 🧰 قابلیت توسعه و اضافه شدن امکانات جدید
-- 💾 ذخیره و مدیریت اطلاعات کاربران با Redis
-- 🤖 طراحی شده برای استفاده آسان در تلگرام
+- 🔤 پشتیبانی از چندین زبان
+- 🌐 موتورهای ترجمه Google، Microsoft و Yandex
+- ⚡ رابط کاربری ساده و سریع
+- 💾 ذخیره اطلاعات با Redis
+- 🛠 قابلیت توسعه و افزودن امکانات جدید
 
-🛠 تکنولوژی‌های استفاده‌شده
+## 🛠 Technologies
 
-فناوری| کاربرد
-Node.js| محیط اجرای برنامه
-JavaScript| زبان توسعه
-Telegraf| ارتباط با Telegram Bot API
-Upstash Redis| ذخیره‌سازی اطلاعات
-Axios| ارتباط با سرویس‌های HTTP
-Vercel| استقرار و میزبانی
+- Node.js
+- JavaScript
+- Telegraf
+- Upstash Redis
+- Axios
+- Vercel
 
-📦 نصب و راه‌اندازی
+## ⚙️ Installation
 
-ابتدا مخزن را دریافت کنید:
-
-git clone YOUR_GITHUB_REPOSITORY_URL
-
-وارد پوشه پروژه شوید:
-
+```bash
+git clone YOUR_REPOSITORY_URL
 cd mohsenical_bot
-
-وابستگی‌ها را نصب کنید:
-
 npm install
+```
 
-🔐 تنظیم متغیرهای محیطی
+### Environment Variables
 
-یک فایل ".env" ایجاد کنید و مقادیر زیر را در آن قرار دهید:
+یک فایل `.env` بسازید:
 
-BOT_TOKEN=YOUR_TELEGRAM_BOT_TOKEN
-
-ONE_API_TOKEM=YOUR_TOKEN_ONE_API
-
+```env
+BOT_TOKEN=YOUR_BOT_TOKEN
 UPSTASH_REDIS_REST_URL=YOUR_REDIS_URL
-
 UPSTASH_REDIS_REST_TOKEN=YOUR_REDIS_TOKEN
+```
 
-توجه: اطلاعات محرمانه خود را در GitHub منتشر نکنید.
+### Run
 
-▶️ اجرای پروژه
-
-پس از تنظیم متغیرهای محیطی، برنامه را مطابق ساختار اجرای پروژه اجرا کنید:
-
+```bash
 node index.js
+```
 
-☁️ استقرار
+## 🔐 Security
 
-این پروژه قابلیت استقرار روی Vercel را دارد. برای استفاده از Webhook تلگرام، تنظیمات مربوط به تابع API و متغیرهای محیطی باید به‌درستی انجام شوند.
+اطلاعات محرمانه مانند توکن ربات و مشخصات Redis را در GitHub منتشر نکنید.
 
-🔒 امنیت
+---
 
-- توکن ربات را محرمانه نگه دارید.
-- اطلاعات Redis را در مخزن عمومی قرار ندهید.
-- فایل ".env" را به GitHub ارسال نکنید.
-- از متغیرهای محیطی برای مدیریت اطلاعات حساس استفاده کنید.
+## 📬 Contact
 
-🎯 اهداف توسعه
+**Developer: Mohsen Peighami**
 
-MOHSENICAL BOT پروژه‌ای قابل توسعه است و می‌تواند در آینده قابلیت‌های جدید و ابزارهای کاربردی بیشتری دریافت کند.
-
-👨‍💻 توسعه‌دهنده
-
-محسن پیغامی
-
-telegramId=mohsenpeighami
-numberPhone=09145450730
-
-Created with ❤️ and JavaScript.
+- Telegram: [@mohsenpeighami](https://t.me/mohsenpeighami)
+- Phone: `09145450730`
 
 ---
 
 <p align="center">
-  ⭐ اگر این پروژه برای شما مفید بود، به آن Star بدهید!
+  Made with ❤️ by Mohsen peighami
+</p>
+
+<p align="center">
+  <b>MOHSENICAL BOT — More Than a Bot!</b>
 </p>
