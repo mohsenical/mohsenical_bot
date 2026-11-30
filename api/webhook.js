@@ -3,6 +3,16 @@
 
 // module.exports = webhookCallback(bot, 'https');
 
-module.exports = (req, res) => {
-    res.status(200).send("webhook API is working!")
+try {
+    const bot = require('../index');
+
+    module.exports = (req, res) => {
+        res.status(200).send("bot loaded successFully")
+    }
+
+} catch (err) {
+    module.exports = (req, res) => {
+        res.status(500).send(err.stack || err.message)
+    }
 }
+
