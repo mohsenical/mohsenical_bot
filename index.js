@@ -1,8 +1,8 @@
 require('dotenv').config();
 const { Telegraf } = require('telegraf');
 
-const { translateHandeler } = require('./feature');
-const { showMenuStartBot } = require('./components/buttons');
+const { translateHandeler } = require('./src/feature/index');
+const { showMenuStartBot } = require('./src/components/buttons');
 
 const {
     googleTranslateEngin,
@@ -11,7 +11,7 @@ const {
     sourseLanguageHandeler,
     targetLanguageHandeler,
     userText
-} = require('./routes/translate');
+} = require('./src/routes/translate');
 
 // Redis Client
 const { client } = require("./src/servers/redis");
