@@ -3,9 +3,12 @@
 
 // module.exports = webhookCallback(bot, 'https');
 
-const { Telegraf } = require("telegraf")
+module.exports = (req, res) => {
+    const telegraf = require('telegraf');
 
-
-const bot = new Telegraf(process.env.BOT_TOKEN)
-
-module.exports = webhookCallback(bot, 'http');
+    res.status(200).json({
+        version: require('telegraf/package.json').version,
+        webhookCallbackType: typeof telegraf.webhookCallback,
+        node: process.version
+    });
+};
