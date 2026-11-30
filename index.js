@@ -14,8 +14,8 @@ const {
     googleTranslateEngin,
     microsoftTranslateEngin,
     yandexTranslateEngin,
-    SourseLanguageHandeler,
-    TargetLanguageHandeler,
+    sourseLanguageHandeler,
+    targetLanguageHandeler,
     userText
 } = require('./src/routes/translate');
 
@@ -109,28 +109,9 @@ bot.action("google", (ctx) => googleTranslateEngin(ctx))
 bot.action("microsoft", (ctx) => microsoftTranslateEngin(ctx))
 bot.action("yandex", (ctx) => yandexTranslateEngin(ctx))
 
-languages.forEach(lang => bot.action(`${lang}_Source`, ctx => SourceLanguageHandeler(ctx)));
-languages.forEach(lang => bot.action(`${lang}_Target`, ctx => TargetLanguageHandeler(ctx)));
+languages.forEach(lang => bot.action(`${lang}_Target`, ctx => targetLanguageHandeler(ctx)));
 
-
-bot.action("fa_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("en_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("ar_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("pt_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("fr_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("de_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("es_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("ru_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("it_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("zh_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("ja_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("ko_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("hi_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("tr_Target", (ctx) => TargetLanguageHandeler(ctx))
-bot.action("nl_Target", (ctx) => TargetLanguageHandeler(ctx))
-
-
-
+languages.forEach(lang => bot.action(`${lang}_Source`, ctx => sourseLanguageHandeler(ctx)));
 
 bot.on("text", (ctx) => userText(ctx))
 

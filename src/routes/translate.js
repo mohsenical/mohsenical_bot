@@ -7,19 +7,19 @@ const { translateFetched } = require("../utils/fetched");
 
 
 //* start code...
-exports.googleTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید", SourceLanguage())
+const googleTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید ()", SourceLanguage())
 
-exports.microsoftTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید", SourceLanguage())
+const microsoftTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید ()", SourceLanguage())
 
-exports.yandexTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید", SourceLanguage())
-
-
-
-exports.SourseLanguageHandeler = (ctx) => selectSourseLanguage(ctx, "زبان مقصد را انتخاب کنید", TargetLanguage())
-exports.TargetLanguageHandeler = (ctx) => selectTargetLanguage(ctx, "متن را وارد کنید ...")
+const yandexTranslateEngin = (ctx) => selectEnginTranslate(ctx, client, "زبان مبدا رو انتخاب کنید ()", SourceLanguage())
 
 
-exports.userText = async (ctx) => {
+
+const sourseLanguageHandeler = (ctx) => selectSourseLanguage(ctx, "زبان مقصد را انتخاب کنید ()", TargetLanguage())
+const targetLanguageHandeler = (ctx) => selectTargetLanguage(ctx, "متن را وارد کنید ... ()")
+
+
+const userText = async (ctx) => {
     try {
         const userText = ctx.message.text;
         const chatId = ctx.chat.id
@@ -68,3 +68,11 @@ exports.userText = async (ctx) => {
     // await translateFetched()
 }
 
+module.exports = {
+    googleTranslateEngin,
+    microsoftTranslateEngin,
+    yandexTranslateEngin,
+    sourseLanguageHandeler,
+    targetLanguageHandeler,
+    userText
+}
