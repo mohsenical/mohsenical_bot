@@ -10,7 +10,7 @@ const selectEnginTranslate = async (ctx, client, message, buttons) => {
     return ctx.editMessageText(message, buttons);
 };
 
-const selectSourseLanguage = async (ctx, message, buttons) => {
+const selectSourseLanguage = async (ctx, client, message, buttons) => {
     const chatId = ctx.chat.id;
     const command = ctx.callbackQuery.data;
 
@@ -19,7 +19,7 @@ const selectSourseLanguage = async (ctx, message, buttons) => {
     return ctx.editMessageText(message, buttons);
 };
 
-const selectTargetLanguage = async (ctx, message) => {
+const selectTargetLanguage = async (ctx, client, message) => {
     const chatId = ctx.chat.id;
     const command = ctx.callbackQuery.data;
 
