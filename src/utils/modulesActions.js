@@ -7,7 +7,6 @@ let selectEnginTranslate = async (ctx, client, message, buttons) => {
 
 
     await client.set(`user:${chatId}:action`, command)
-    console.log(`user:${chatId}:action`, command);
 
     return ctx.editMessageText(message, buttons)
 }
@@ -17,7 +16,6 @@ let selectSourseLanguage = async (ctx, message, buttons) => {
     const command = ctx.callbackQuery.data
 
     await client.set(`user:${chatId}:sourseLang`, command)
-    console.log(`user:${chatId}:sourseLang`, command);
 
     return ctx.editMessageText(message, buttons)
 }
@@ -27,8 +25,6 @@ let selectTargetLanguage = async (ctx, message) => {
     const command = ctx.callbackQuery.data
 
     await client.set(`user:${chatId}:targetLang`, command)
-
-    console.log(`user:${chatId}:targetLang`, command);
 
     const getRedisValue = (key) => {
         return new Promise((resolve, reject) => {

@@ -20,14 +20,9 @@ const {
 } = require('./src/routes/translate');
 
 
-
-
-
-
-
 //*agent
 const agent = new SocksProxyAgent(
-    'socks://10.89.238.123:12334'
+    'socks://127.0.0.1:12334'
 );
 
 //*Token bot

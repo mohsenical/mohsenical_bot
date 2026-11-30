@@ -10,9 +10,8 @@ const showMenuStartBot = () => {
             Markup.button.callback('Help', 'help_me')
         ],
         [
-
             Markup.button.callback('کار با ربات', 'bot_Guide')
-        ]
+        ],
     ])
 }
 
@@ -24,7 +23,7 @@ const selectEnginTranslate = () => {
         ],
         [
             Markup.button.callback("ترجمه با Yandex (🌐)", "yandex")
-        ]
+        ],
     ])
 }
 
