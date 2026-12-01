@@ -129,9 +129,7 @@ languages.forEach(lang => {
 });
 
 //text_to_speech menu
-bot.action('text_to_speech', (ctx) => {
-    return ctx.editMessageText(`🎙️ تبدیل متن به ویس`)
-})
+bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
 
 // User Text
 bot.on('text', (ctx) => userText(ctx));
