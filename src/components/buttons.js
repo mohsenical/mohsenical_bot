@@ -103,8 +103,8 @@ const backButtons = () => {
 const selectEnginTextToSpeechBtns = () => {
     return Markup.inlineKeyboard([
         [
-            Markup.button.callback("Google (🎙️)", "google_text_to_speech"),
-            Markup.button.callback("Microsoft (🎙️)", "microsoft_text_to_speech"),
+            Markup.button.callback("صدای مرد", "manVoice"),
+            Markup.button.callback("صدای زن", "womanVoice"),
         ]
     ])
 }

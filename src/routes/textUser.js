@@ -60,51 +60,139 @@ exports.userText = async (ctx) => {
                 );
             }
         } else if (action === "text_to_speech") {
+            const userId = ctx.from.id;
+            const text = ctx.message.text;
+
+            // Ignore commands
+            if (text.startsWith("/")) return;
+
+            // Prevent simultaneous requests
+            if (activeUsers.has(userId)) {
+                await ctx.reply(
+                    "درخواست قبلی شما هنوز در حال پردازش است. لطفاً صبر کنید."
+                );
+                return;
+            }
 
             try {
-                const userText = ctx.message.text;
-                const chatId = ctx.chat.id;
+                const gender = await redis.get(
+                    `tts:${userId}:gender`
+                );
 
-                const [engin] = await Promise.all([
-                    client.get(`user:${chatId}:actionTextToSpeech`)
-                ]);
+                const language = await redis.get(
+                    `tts:${userId}:language`
+                );
 
-                console.log(engin);
-
-
-                if (!engin) {
-                    return ctx.editMessageText("لطفاً ابتدا موتور تبدیل متن به صدا را انتخاب کنید.", backButtonsTextToSpeech());
+                if (!gender || !language) {
+                    await ctx.reply(
+                        "لطفاً ابتدا جنسیت صدا و زبان مورد نظر خود را انتخاب کنید."
+                    );
+                    return;
                 }
 
-                const enginToUse = engin === "google_text_to_speech" ? "google" : "microsoft";
+                if (!text.trim()) {
+                    await ctx.reply("لطفاً متنی برای تبدیل به صوت ارسال کنید.");
+                    return;
+                }
 
-                if (enginToUse === "google") {
+                if (text.length > 1000) {
+                    await ctx.reply(
+                        "متن ارسالی بیش از حد طولانی است. حداکثر طول متن ۱۰۰۰ کاراکتر است."
+                    );
+                    return;
+                }
 
-                    ctx.editMessageText("لطفا زبان مورد نظر برای تبدیل متن به صدا را انتخاب کنید.", allLanguagesTextToSpeech());
+                // Request cooldown
+                const now = Date.now();
 
-                    const selectedLanguage = await client.get(`user:${chatId}:selectedLanguage`);
+                const lastRequest = lastRequests.get(userId) || 0;
 
-                    const dataToTextToSpeech = {
-                        lang: selectedLanguage.split("_")[0],
-                        text: userText
-                    };
+                const remainingTime =
+                    REQUEST_COOLDOWN - (now - lastRequest);
 
-                    const { result } = await translateFetched(enginToUse, dataToTextToSpeech);
+                if (remainingTime > 0) {
+                    await ctx.reply(
+                        `لطفاً ${Math.ceil(remainingTime / 1000)} ثانیه صبر کنید و دوباره تلاش کنید.`
+                    );
+                    return;
+                }
 
-                    log("Text-to-Speech Result:", result);
+                // Select voice
+                const voice = voices[language]?.[gender];
 
-                    ctx.replyWithAudio({ source: Buffer.from(result, 'base64'), filename: 'output.mp3' }, backButtonsTextToSpeech());
+                if (!voice) {
+                    await ctx.reply("تنظیمات صدا یا زبان معتبر نیست.");
+                    return;
+                }
 
-                } else if (enginToUse === "microsoft") {
-                    const dataToTextToSpeech = {
-                        voice: "sample_text",
-                        text: "Hello World!"
-                    };
+                const lang =
+                    language === "fa" ? "fa-IR" : "en-US";
+
+                // Temporary file path
+                const outputPath = path.join(
+                    os.tmpdir(),
+                    `tts_${userId}_${Date.now()}.mp3`
+                );
+
+                activeUsers.add(userId);
+                lastRequests.set(userId, now);
+
+                try {
+                    await ctx.reply(
+                        "در حال تولید صوت، لطفاً صبر کنید..."
+                    );
+
+                    // Generate audio
+                    await generateVoice(
+                        text,
+                        voice,
+                        lang,
+                        outputPath
+                    );
+
+                    // Send audio
+                    await ctx.replyWithAudio({
+                        source: outputPath,
+                        filename: "generated_audio.mp3"
+                    });
+
+                    // Clear settings only after successful delivery
+                    await redis.del(
+                        `tts:${userId}:gender`,
+                        `tts:${userId}:language`
+                    );
+
+                } finally {
+                    // Delete temporary file
+                    await fs.unlink(outputPath).catch(() => { });
+
+                    activeUsers.delete(userId);
                 }
 
             } catch (error) {
-                console.error("Error in userTextToSpeech:", error);
-                return ctx.reply("متأسفانه در پردازش متن به صدا مشکلی پیش آمد. لطفاً دوباره تلاش کنید.", backButtonsTextToSpeech());
+                console.error("TTS Error:", error);
+                console.error("Error Code:", error.code);
+                console.error("Error Message:", error.message);
+
+                if (
+                    error.message?.includes("429") ||
+                    error.message?.includes("Too Many Requests")
+                ) {
+                    await ctx.reply(
+                        "سرویس تبدیل متن به صوت در حال حاضر محدودیت درخواست دارد. لطفاً چند دقیقه بعد دوباره تلاش کنید."
+                    );
+                } else if (error.code === "ECONNRESET") {
+                    await ctx.reply(
+                        "ارتباط با سرویس تبدیل صوت قطع شد. لطفاً اتصال پروکسی خود را بررسی کنید."
+                    );
+                } else {
+                    await ctx.reply(
+                        "خطا در تولید صوت. لطفاً دوباره تلاش کنید."
+                    );
+                }
+
+            } finally {
+                activeUsers.delete(userId);
             }
         }
 
