@@ -2,6 +2,7 @@ const { Markup } = require("telegraf");
 const { client } = require("../servers/redis");
 const path = require("path");
 const os = require("os");
+const fs = require("fs");
 
 const { backButtons, backButtonsTextToSpeech, allLanguagesTextToSpeech } = require("../components/buttons");
 const { translateFetched } = require("../utils/translatefetched");
