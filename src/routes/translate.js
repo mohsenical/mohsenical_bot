@@ -57,6 +57,10 @@ const userText = async (ctx) => {
                 `متن ترجمه‌شده:\n\n${result.result}`,
                 backButtons()
             );
+
+            await client.del(`user:${chatId}:actionTranslate`);
+            await client.del(`user:${chatId}:sourseLang`);
+            await client.del(`user:${chatId}:targetLang`);
         }
 
         return ctx.reply(`خطا: ${result.message}`, backButtons());
