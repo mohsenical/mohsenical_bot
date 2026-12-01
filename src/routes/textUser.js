@@ -4,6 +4,7 @@ const { client } = require("../servers/redis");
 const { backButtons, backButtonsTextToSpeech, allLanguagesTextToSpeech } = require("../components/buttons");
 const { translateFetched } = require("../utils/translatefetched");
 const { textToSpeechFetched } = require("../utils/textToSpeechFetched");
+const { generateVoice } = require("../utils/ttsServise");
 
 const activeUsers = new Set();
 
