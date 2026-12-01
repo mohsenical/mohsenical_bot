@@ -1,6 +1,8 @@
 const { Markup } = require("telegraf");
-
 const { client } = require("../servers/redis");
+const path = require("path");
+const os = require("os");
+
 const { backButtons, backButtonsTextToSpeech, allLanguagesTextToSpeech } = require("../components/buttons");
 const { translateFetched } = require("../utils/translatefetched");
 const { textToSpeechFetched } = require("../utils/textToSpeechFetched");
