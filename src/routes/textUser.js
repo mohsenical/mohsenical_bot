@@ -5,6 +5,8 @@ const { backButtons, backButtonsTextToSpeech, allLanguagesTextToSpeech } = requi
 const { translateFetched } = require("../utils/translatefetched");
 const { textToSpeechFetched } = require("../utils/textToSpeechFetched");
 
+const activeUsers = new Set();
+
 exports.userText = async (ctx) => {
     try {
 
