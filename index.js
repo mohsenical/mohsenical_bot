@@ -33,9 +33,6 @@ async function redisConnection() {
 
         const result = await client.get("foo");
 
-        console.log("Redis Connected Successfully!");
-        console.log("Result:", result);
-
     } catch (error) {
         console.error("Redis Error:", error);
     }

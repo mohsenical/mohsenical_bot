@@ -3,205 +3,201 @@ const { backButtons, backButtonsTextToSpeech, allLanguagesTextToSpeech } = requi
 const { translateFetched } = require("../utils/translatefetched");
 const { textToSpeechFetched } = require("../utils/textToSpeechFetched");
 
-// exports.userText = async (ctx) => {
-//     try {
+exports.userText = async (ctx) => {
+    try {
 
-//         const chatId = ctx.chat.id;
+        const chatId = ctx.chat.id;
 
-//         const action = await client.get(`user:${ctx.chat.id}:action`,);
+        const action = await client.get(`user:${ctx.chat.id}:action`,);
 
-//         console.log(action);
+        if (action === "translate") {
+            try {
+                const userText = ctx.message.text;
+                const chatId = ctx.chat.id;
 
+                const [engin, sourseLang, TargetLang] = await Promise.all([
+                    client.get(`user:${chatId}:actionTranslate`),
+                    client.get(`user:${chatId}:sourseLang`),
+                    client.get(`user:${chatId}:targetLang`)
+                ]);
 
+                if (!engin || !sourseLang || !TargetLang) {
+                    return ctx.reply("لطفاً ابتدا موتور ترجمه و زبان‌های موردنظر را انتخاب کنید.", backButtons());
+                }
 
-//         if (action === "translate") {
-//             try {
-//                 const userText = ctx.message.text;
-//                 const chatId = ctx.chat.id;
+                const dataToTranslate = {
+                    source: sourseLang.split("_")[0],
+                    target: TargetLang.split("_")[0],
+                    text: userText
+                };
 
-//                 const [engin, sourseLang, TargetLang] = await Promise.all([
-//                     client.get(`user:${chatId}:actionTranslate`),
-//                     client.get(`user:${chatId}:sourseLang`),
-//                     client.get(`user:${chatId}:targetLang`)
-//                 ]);
+                const result = await translateFetched(engin, dataToTranslate);
 
-//                 if (!engin || !sourseLang || !TargetLang) {
-//                     return ctx.reply("لطفاً ابتدا موتور ترجمه و زبان‌های موردنظر را انتخاب کنید.", backButtons());
-//                 }
+                if (result.status === 200) {
+                    await client.del(`user:${chatId}:action`);
+                    await client.del(`user:${chatId}:actionTranslate`);
+                    await client.del(`user:${chatId}:sourseLang`);
+                    await client.del(`user:${chatId}:targetLang`);
 
-//                 const dataToTranslate = {
-//                     source: sourseLang.split("_")[0],
-//                     target: TargetLang.split("_")[0],
-//                     text: userText
-//                 };
+                    return ctx.reply(
+                        `متن ترجمه‌شده:\n\n${result.result}`,
+                        backButtons()
+                    );
+                }
 
-//                 const result = await translateFetched(engin, dataToTranslate);
+                return ctx.reply(`خطا: ${result.message}`, backButtons());
 
-//                 if (result.status === 200) {
-//                     await client.del(`user:${chatId}:action`);
-//                     await client.del(`user:${chatId}:actionTranslate`);
-//                     await client.del(`user:${chatId}:sourseLang`);
-//                     await client.del(`user:${chatId}:targetLang`);
+            } catch (err) {
+                console.error("Translation Error:", err);
 
-//                     return ctx.reply(
-//                         `متن ترجمه‌شده:\n\n${result.result}`,
-//                         backButtons()
-//                     );
-//                 }
+                return ctx.reply(
+                    "متأسفانه خطایی در پردازش درخواست رخ داد.",
+                    backButtons()
+                );
+            }
+        } else if (action === "text_to_speech") {
+            const userId = ctx.from.id;
+            const text = ctx.message.text;
 
-//                 return ctx.reply(`خطا: ${result.message}`, backButtons());
+            // Ignore commands
+            if (text.startsWith("/")) return;
 
-//             } catch (err) {
-//                 console.error("Translation Error:", err);
+            // Prevent simultaneous requests
+            if (activeUsers.has(userId)) {
+                await ctx.reply(
+                    "درخواست قبلی شما هنوز در حال پردازش است. لطفاً صبر کنید."
+                );
+                return;
+            }
 
-//                 return ctx.reply(
-//                     "متأسفانه خطایی در پردازش درخواست رخ داد.",
-//                     backButtons()
-//                 );
-//             }
-//         } else if (action === "text_to_speech") {
-//             const userId = ctx.from.id;
-//             const text = ctx.message.text;
+            try {
+                const gender = await client.get(
+                    `tts:${userId}:gender`
+                );
 
-//             // Ignore commands
-//             if (text.startsWith("/")) return;
+                const language = await client.get(
+                    `tts:${userId}:language`
+                );
 
-//             // Prevent simultaneous requests
-//             if (activeUsers.has(userId)) {
-//                 await ctx.reply(
-//                     "درخواست قبلی شما هنوز در حال پردازش است. لطفاً صبر کنید."
-//                 );
-//                 return;
-//             }
+                if (!gender || !language) {
+                    await ctx.reply(
+                        "لطفاً ابتدا جنسیت صدا و زبان مورد نظر خود را انتخاب کنید."
+                    );
+                    return;
+                }
 
-//             try {
-//                 const gender = await client.get(
-//                     `tts:${userId}:gender`
-//                 );
+                if (!text.trim()) {
+                    await ctx.reply("لطفاً متنی برای تبدیل به صوت ارسال کنید.");
+                    return;
+                }
 
-//                 const language = await client.get(
-//                     `tts:${userId}:language`
-//                 );
+                if (text.length > 1000) {
+                    await ctx.reply(
+                        "متن ارسالی بیش از حد طولانی است. حداکثر طول متن ۱۰۰۰ کاراکتر است."
+                    );
+                    return;
+                }
 
-//                 if (!gender || !language) {
-//                     await ctx.reply(
-//                         "لطفاً ابتدا جنسیت صدا و زبان مورد نظر خود را انتخاب کنید."
-//                     );
-//                     return;
-//                 }
+                // Request cooldown
+                const now = Date.now();
 
-//                 if (!text.trim()) {
-//                     await ctx.reply("لطفاً متنی برای تبدیل به صوت ارسال کنید.");
-//                     return;
-//                 }
+                const lastRequest = lastRequests.get(userId) || 0;
 
-//                 if (text.length > 1000) {
-//                     await ctx.reply(
-//                         "متن ارسالی بیش از حد طولانی است. حداکثر طول متن ۱۰۰۰ کاراکتر است."
-//                     );
-//                     return;
-//                 }
+                const remainingTime =
+                    REQUEST_COOLDOWN - (now - lastRequest);
 
-//                 // Request cooldown
-//                 const now = Date.now();
+                if (remainingTime > 0) {
+                    await ctx.reply(
+                        `لطفاً ${Math.ceil(remainingTime / 1000)} ثانیه صبر کنید و دوباره تلاش کنید.`
+                    );
+                    return;
+                }
 
-//                 const lastRequest = lastRequests.get(userId) || 0;
+                // Select voice
+                const voice = voices[language]?.[gender];
 
-//                 const remainingTime =
-//                     REQUEST_COOLDOWN - (now - lastRequest);
+                if (!voice) {
+                    await ctx.reply("تنظیمات صدا یا زبان معتبر نیست.");
+                    return;
+                }
 
-//                 if (remainingTime > 0) {
-//                     await ctx.reply(
-//                         `لطفاً ${Math.ceil(remainingTime / 1000)} ثانیه صبر کنید و دوباره تلاش کنید.`
-//                     );
-//                     return;
-//                 }
+                const lang =
+                    language === "fa" ? "fa-IR" : "en-US";
 
-//                 // Select voice
-//                 const voice = voices[language]?.[gender];
+                // Temporary file path
+                const outputPath = path.join(
+                    os.tmpdir(),
+                    `tts_${userId}_${Date.now()}.mp3`
+                );
 
-//                 if (!voice) {
-//                     await ctx.reply("تنظیمات صدا یا زبان معتبر نیست.");
-//                     return;
-//                 }
+                activeUsers.add(userId);
+                lastRequests.set(userId, now);
 
-//                 const lang =
-//                     language === "fa" ? "fa-IR" : "en-US";
+                try {
+                    await ctx.reply(
+                        "در حال تولید صوت، لطفاً صبر کنید..."
+                    );
 
-//                 // Temporary file path
-//                 const outputPath = path.join(
-//                     os.tmpdir(),
-//                     `tts_${userId}_${Date.now()}.mp3`
-//                 );
+                    // Generate audio
+                    await generateVoice(
+                        text,
+                        voice,
+                        lang,
+                        outputPath
+                    );
 
-//                 activeUsers.add(userId);
-//                 lastRequests.set(userId, now);
+                    // Send audio
+                    await ctx.replyWithAudio({
+                        source: outputPath,
+                        filename: "generated_audio.mp3"
+                    });
 
-//                 try {
-//                     await ctx.reply(
-//                         "در حال تولید صوت، لطفاً صبر کنید..."
-//                     );
+                    // Clear settings only after successful delivery
+                    await client.del(
+                        `tts:${userId}:gender`,
+                        `tts:${userId}:language`
+                    );
 
-//                     // Generate audio
-//                     await generateVoice(
-//                         text,
-//                         voice,
-//                         lang,
-//                         outputPath
-//                     );
+                } finally {
+                    // Delete temporary file
+                    await fs.unlink(outputPath).catch(() => { });
 
-//                     // Send audio
-//                     await ctx.replyWithAudio({
-//                         source: outputPath,
-//                         filename: "generated_audio.mp3"
-//                     });
+                    activeUsers.delete(userId);
+                }
 
-//                     // Clear settings only after successful delivery
-//                     await client.del(
-//                         `tts:${userId}:gender`,
-//                         `tts:${userId}:language`
-//                     );
+            } catch (error) {
+                console.error("TTS Error:", error);
+                console.error("Error Code:", error.code);
+                console.error("Error Message:", error.message);
 
-//                 } finally {
-//                     // Delete temporary file
-//                     await fs.unlink(outputPath).catch(() => { });
+                if (
+                    error.message?.includes("429") ||
+                    error.message?.includes("Too Many Requests")
+                ) {
+                    await ctx.reply(
+                        "سرویس تبدیل متن به صوت در حال حاضر محدودیت درخواست دارد. لطفاً چند دقیقه بعد دوباره تلاش کنید."
+                    );
+                } else if (error.code === "ECONNRESET") {
+                    await ctx.reply(
+                        "ارتباط با سرویس تبدیل صوت قطع شد. لطفاً اتصال پروکسی خود را بررسی کنید."
+                    );
+                } else {
+                    await ctx.reply(
+                        "خطا در تولید صوت. لطفاً دوباره تلاش کنید."
+                    );
+                }
 
-//                     activeUsers.delete(userId);
-//                 }
+            } finally {
+                activeUsers.delete(userId);
+            }
+        }
 
-//             } catch (error) {
-//                 console.error("TTS Error:", error);
-//                 console.error("Error Code:", error.code);
-//                 console.error("Error Message:", error.message);
+    } catch (err) {
+        console.error("Translation Error:", err);
 
-//                 if (
-//                     error.message?.includes("429") ||
-//                     error.message?.includes("Too Many Requests")
-//                 ) {
-//                     await ctx.reply(
-//                         "سرویس تبدیل متن به صوت در حال حاضر محدودیت درخواست دارد. لطفاً چند دقیقه بعد دوباره تلاش کنید."
-//                     );
-//                 } else if (error.code === "ECONNRESET") {
-//                     await ctx.reply(
-//                         "ارتباط با سرویس تبدیل صوت قطع شد. لطفاً اتصال پروکسی خود را بررسی کنید."
-//                     );
-//                 } else {
-//                     await ctx.reply(
-//                         "خطا در تولید صوت. لطفاً دوباره تلاش کنید."
-//                     );
-//                 }
-
-//             } finally {
-//                 activeUsers.delete(userId);
-//             }
-//         }
-
-//     } catch (err) {
-//         console.error("Translation Error:", err);
-
-//         return ctx.reply(
-//             "متأسفانه خطایی در پردازش درخواست رخ داد.",
-//             backButtons()
-//         );
-//     }
-// }
+        return ctx.reply(
+            "متأسفانه خطایی در پردازش درخواست رخ داد.",
+            backButtons()
+        );
+    }
+}
