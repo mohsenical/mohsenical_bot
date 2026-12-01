@@ -6,100 +6,96 @@ exports.userText = async (ctx) => {
 
         const chatId = ctx.chat.id;
 
-        await client.get(`user:${ctx.chat.id}:action`, async (err, action) => {
-            if (err) {
-                console.error("Redis Error:", err);
-                return ctx.reply("خطایی در بازیابی وضعیت کاربر رخ داد.");
-            }
+        const action = await client.get(`user:${ctx.chat.id}:action`,);
 
-            if (action === "translate") {
+        console.log(action);
 
-                try {
-                    const userText = ctx.message.text;
-                    const chatId = ctx.chat.id;
 
-                    const [engin, sourseLang, TargetLang] = await Promise.all([
-                        client.get(`user:${chatId}:actionTranslate`),
-                        client.get(`user:${chatId}:sourseLang`),
-                        client.get(`user:${chatId}:targetLang`)
-                    ]);
 
-                    if (!engin || !sourseLang || !TargetLang) {
-                        return ctx.reply("لطفاً ابتدا موتور ترجمه و زبان‌های موردنظر را انتخاب کنید.", backButtons());
-                    }
+        if (action === "translate") {
+            try {
+                const userText = ctx.message.text;
+                const chatId = ctx.chat.id;
 
-                    const dataToTranslate = {
-                        source: sourseLang.split("_")[0],
-                        target: TargetLang.split("_")[0],
-                        text: userText
-                    };
+                const [engin, sourseLang, TargetLang] = await Promise.all([
+                    client.get(`user:${chatId}:actionTranslate`),
+                    client.get(`user:${chatId}:sourseLang`),
+                    client.get(`user:${chatId}:targetLang`)
+                ]);
 
-                    const result = await translateFetched(engin, dataToTranslate);
+                if (!engin || !sourseLang || !TargetLang) {
+                    return ctx.reply("لطفاً ابتدا موتور ترجمه و زبان‌های موردنظر را انتخاب کنید.", backButtons());
+                }
 
-                    if (result.status === 200) {
-                        await client.del(`user:${chatId}:action`);
-                        await client.del(`user:${chatId}:actionTranslate`);
-                        await client.del(`user:${chatId}:sourseLang`);
-                        await client.del(`user:${chatId}:targetLang`);
+                const dataToTranslate = {
+                    source: sourseLang.split("_")[0],
+                    target: TargetLang.split("_")[0],
+                    text: userText
+                };
 
-                        return ctx.reply(
-                            `متن ترجمه‌شده:\n\n${result.result}`,
-                            backButtons()
-                        );
-                    }
+                const result = await translateFetched(engin, dataToTranslate);
 
-                    return ctx.reply(`خطا: ${result.message}`, backButtons());
-
-                } catch (err) {
-                    console.error("Translation Error:", err);
+                if (result.status === 200) {
+                    await client.del(`user:${chatId}:action`);
+                    await client.del(`user:${chatId}:actionTranslate`);
+                    await client.del(`user:${chatId}:sourseLang`);
+                    await client.del(`user:${chatId}:targetLang`);
 
                     return ctx.reply(
-                        "متأسفانه خطایی در پردازش درخواست رخ داد.",
+                        `متن ترجمه‌شده:\n\n${result.result}`,
                         backButtons()
                     );
                 }
 
-            } else if (action === "text_to_speech") {
+                return ctx.reply(`خطا: ${result.message}`, backButtons());
 
-                try {
-                    const userText = ctx.message.text;
-                    const chatId = ctx.chat.id;
+            } catch (err) {
+                console.error("Translation Error:", err);
 
-                    const [engin] = await Promise.all([
-                        client.get(`user:${chatId}:actionTextToSpeech`)
-                    ]);
-
-                    console.log(engin);
-
-
-                    if (!engin) {
-                        return ctx.reply("لطفاً ابتدا موتور تبدیل متن به صدا را انتخاب کنید.", backButtonsTextToSpeech());
-                    }
-
-                    const enginToUse = engin === "google_text_to_speech" ? "google" : "microsoft";
-
-                    if (enginToUse === "google") {
-                        const dataToTextToSpeech = {
-                            lang: "en",
-                            text: userText
-                        };
-                    } else if (enginToUse === "microsoft") {
-                        const dataToTextToSpeech = {
-                            voice: "sample_text",
-                            text: "Hello World!"
-                        };
-                    }
-
-                    await textToSpeechFetched(enginToUse, dataToTextToSpeech);
-
-                    return ctx.reply("متن شما با موفقیت به صدا تبدیل شد.", backButtonsTextToSpeech());
-                } catch (error) {
-                    console.error("Error in userTextToSpeech:", error);
-                    return ctx.reply("متأسفانه در پردازش متن به صدا مشکلی پیش آمد. لطفاً دوباره تلاش کنید.", backButtonsTextToSpeech());
-                }
+                return ctx.reply(
+                    "متأسفانه خطایی در پردازش درخواست رخ داد.",
+                    backButtons()
+                );
             }
+        } else if (action === "text_to_speech") {
 
-        });
+            try {
+                const userText = ctx.message.text;
+                const chatId = ctx.chat.id;
+
+                const [engin] = await Promise.all([
+                    client.get(`user:${chatId}:actionTextToSpeech`)
+                ]);
+
+                console.log(engin);
+
+
+                if (!engin) {
+                    return ctx.reply("لطفاً ابتدا موتور تبدیل متن به صدا را انتخاب کنید.", backButtonsTextToSpeech());
+                }
+
+                const enginToUse = engin === "google_text_to_speech" ? "google" : "microsoft";
+
+                if (enginToUse === "google") {
+                    const dataToTextToSpeech = {
+                        lang: "en",
+                        text: userText
+                    };
+                } else if (enginToUse === "microsoft") {
+                    const dataToTextToSpeech = {
+                        voice: "sample_text",
+                        text: "Hello World!"
+                    };
+                }
+
+                await textToSpeechFetched(enginToUse, dataToTextToSpeech);
+
+                return ctx.reply("متن شما با موفقیت به صدا تبدیل شد.", backButtonsTextToSpeech());
+            } catch (error) {
+                console.error("Error in userTextToSpeech:", error);
+                return ctx.reply("متأسفانه در پردازش متن به صدا مشکلی پیش آمد. لطفاً دوباره تلاش کنید.", backButtonsTextToSpeech());
+            }
+        }
 
     } catch (err) {
         console.error("Translation Error:", err);
