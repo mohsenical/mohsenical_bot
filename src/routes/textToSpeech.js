@@ -34,9 +34,9 @@ const selectVoice = async (ctx) => {
 
     const userId = ctx.from.id;
 
-    await redis.set(`tts:${userId}:gender`, gender);
+    await client.set(`tts:${userId}:gender`, gender);
 
-    await redis.del(`tts:${userId}:language`);
+    await client.del(`tts:${userId}:language`);
 
     await ctx.reply(
         "لطفاً زبان مورد نظر خود را انتخاب کنید:",
@@ -59,7 +59,7 @@ const selectLanguage = async (ctx) => {
     const selectedLanguage =
         languages[ctx.callbackQuery.data];
 
-    await redis.set(
+    await client.set(
         `tts:${userId}:language`,
         selectedLanguage.code
     );

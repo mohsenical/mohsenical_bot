@@ -75,11 +75,11 @@ exports.userText = async (ctx) => {
             }
 
             try {
-                const gender = await redis.get(
+                const gender = await client.get(
                     `tts:${userId}:gender`
                 );
 
-                const language = await redis.get(
+                const language = await client.get(
                     `tts:${userId}:language`
                 );
 
@@ -157,7 +157,7 @@ exports.userText = async (ctx) => {
                     });
 
                     // Clear settings only after successful delivery
-                    await redis.del(
+                    await client.del(
                         `tts:${userId}:gender`,
                         `tts:${userId}:language`
                     );
