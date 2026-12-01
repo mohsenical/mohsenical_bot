@@ -1,5 +1,5 @@
 const { client } = require("../servers/redis");
-const { backButtons, backButtonsTextToSpeech } = require("../components/buttons");
+const { backButtons, backButtonsTextToSpeech, allLanguagesTextToSpeech } = require("../components/buttons");
 const { translateFetched } = require("../utils/translatefetched");
 const { textToSpeechFetched } = require("../utils/textToSpeechFetched");
 
@@ -73,12 +73,15 @@ exports.userText = async (ctx) => {
 
 
                 if (!engin) {
-                    return ctx.reply("لطفاً ابتدا موتور تبدیل متن به صدا را انتخاب کنید.", backButtonsTextToSpeech());
+                    return ctx.editMessageText("لطفاً ابتدا موتور تبدیل متن به صدا را انتخاب کنید.", backButtonsTextToSpeech());
                 }
 
                 const enginToUse = engin === "google_text_to_speech" ? "google" : "microsoft";
 
                 if (enginToUse === "google") {
+
+                    ctx.editMessageText("لطفا زبان مورد نظر برای تبدیل متن به صدا را انتخاب کنید.", allLanguagesTextToSpeech());
+
                     const dataToTextToSpeech = {
                         lang: "en",
                         text: userText

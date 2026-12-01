@@ -118,6 +118,36 @@ const backButtonsTextToSpeech = () => {
     ])
 }
 
+const allLanguagesTextToSpeech = () => {
+    return Markup.inlineKeyboard([
+        [
+            Markup.button.callback("فارسی (🇮🇷)", "fa_TextToSpeech"),
+            Markup.button.callback("انگلیسی (🇺🇸)", "en_TextToSpeech"),
+            Markup.button.callback("عربی (🇸🇦)", "ar_TextToSpeech"),
+        ],
+        [
+            Markup.button.callback("پرتغالی (🇵🇹)", "pt_TextToSpeech"),
+            Markup.button.callback("فرانسوی (🇫🇷)", "fr_TextToSpeech"),
+            Markup.button.callback("آلمانی (🇩🇪)", "de_TextToSpeech"),
+        ],
+        [
+            Markup.button.callback("اسپانیایی (🇪🇸)", "es_TextToSpeech"),
+            Markup.button.callback("روسی (🇷🇺)", "ru_TextToSpeech"),
+            Markup.button.callback("ایتالیایی (🇮🇹)", "it_TextToSpeech"),
+        ],
+        [
+            Markup.button.callback("چینی (🇨🇳)", "zh_TextToSpeech"),
+            Markup.button.callback("ژاپنی (🇯🇵)", "ja_TextToSpeech"),
+            Markup.button.callback("کره‌ای (🇰🇷)", "ko_TextToSpeech"),
+        ],
+        [
+            Markup.button.callback("هندی (🇮🇳)", "hi_TextToSpeech"),
+            Markup.button.callback("ترکی (🇹🇷)", "tr_TextToSpeech"),
+            Markup.button.callback("هلندی (🇳🇱)", "nl_TextToSpeech"),
+        ]
+    ])
+}
+
 module.exports = {
     showMenuStartBot,
     selectEnginTranslate,
@@ -125,5 +155,6 @@ module.exports = {
     SourceLanguage,
     TargetLanguage,
     backButtons,
-    backButtonsTextToSpeech
+    backButtonsTextToSpeech,
+    allLanguagesTextToSpeech
 }

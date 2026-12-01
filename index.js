@@ -145,6 +145,8 @@ bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
 bot.action('google_text_to_speech', (ctx) => googleTextToSpeechEngin(ctx));
 bot.action('microsoft_text_to_speech', (ctx) => microsoftTextToSpeechEngin(ctx));
 
+languages.forEach(lang => bot.action(`${lang}_TextToSpeech`, selectTextToSpeechLanguage(ctx)))
+
 bot.on('text', (ctx) => userText(ctx));
 
 
