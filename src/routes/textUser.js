@@ -90,7 +90,7 @@ exports.userText = async (ctx) => {
                     };
                 }
 
-                await textToSpeechFetched(enginToUse, dataToTextToSpeech);
+                // await textToSpeechFetched(enginToUse, dataToTextToSpeech);
 
                 return ctx.reply("متن شما با موفقیت به صدا تبدیل شد.", backButtonsTextToSpeech());
             } catch (error) {
