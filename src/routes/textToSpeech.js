@@ -4,28 +4,6 @@ const { selectEnginTextToSpeechBtns, backButtonsTextToSpeech, allLanguagesTextTo
 const { selectEnginTextToSpeech, selectTextToSpeechLanguage } = require("../utils/modulesActions");
 const { client } = require("../servers/redis");
 
-const voices = {
-    fa: {
-        male: "fa-IR-FaridNeural",
-        female: "fa-IR-DilaraNeural"
-    },
-    en: {
-        male: "en-US-GuyNeural",
-        female: "en-US-JennyNeural"
-    }
-};
-
-const languages = {
-    fa_Persian: {
-        code: "fa",
-        lang: "fa-IR"
-    },
-    en_English: {
-        code: "en",
-        lang: "en-US"
-    }
-};
-
 const selectVoice = async (ctx) => {
     await ctx.answerCbQuery();
 
