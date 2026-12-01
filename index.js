@@ -124,6 +124,10 @@ bot.action('help_me', (ctx) => {
 // Translation Menu
 bot.action('translate', (ctx) => translateHandeler(ctx));
 
+// ================================
+// Translate 
+// ================================
+
 // Translation Engines
 bot.action('google', (ctx) => googleTranslateEngin(ctx));
 bot.action('microsoft', (ctx) => microsoftTranslateEngin(ctx));
@@ -141,6 +145,11 @@ languages.forEach(lang => {
 
 // User Text
 bot.on('text', (ctx) => userText(ctx));
+
+// ================================
+// TTS 
+// ================================
+
 
 //text_to_speech menu
 bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
