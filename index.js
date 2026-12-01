@@ -22,6 +22,7 @@ const { userText } = require('./src/routes/textUser');
 
 // Redis Client
 const { client } = require("./src/servers/redis");
+const { selectTextToSpeechLanguage } = require('./src/utils/modulesActions');
 
 async function redisConnection() {
     try {
@@ -145,7 +146,9 @@ bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
 bot.action('google_text_to_speech', (ctx) => googleTextToSpeechEngin(ctx));
 bot.action('microsoft_text_to_speech', (ctx) => microsoftTextToSpeechEngin(ctx));
 
-languages.forEach(lang => bot.action(`${lang}_TextToSpeech`, selectTextToSpeechLanguage(ctx)))
+languages.forEach(lang => {
+    bot.action(`${lang}_TextToSpeech`, (ctx) => selectTextToSpeechLanguage(ctx, client, "متنی که میخواهید به صدا تبدیل شود را وارد کنید.", allLanguagesTextToSpeech()));
+});
 
 bot.on('text', (ctx) => userText(ctx));
 
