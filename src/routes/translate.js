@@ -9,7 +9,7 @@ const {
     selectTargetLanguage
 } = require("../utils/modulesActions");
 
-const { translateFetched } = require("../utils/fetched");
+const { translateFetched } = require("../utils/translatefetched");
 
 // Translation Engines
 const googleTranslateEngin = (ctx) =>

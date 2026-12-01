@@ -41,8 +41,18 @@ const selectTargetLanguage = async (ctx, client, message) => {
     return ctx.editMessageText(message);
 };
 
+const selectEnginTextToSpeech = async (ctx, client, message, buttons) => {
+    const chatId = ctx.chat.id;
+    const command = ctx.callbackQuery.data;
+
+    await client.set(`user:${chatId}:action`, command);
+
+    return ctx.editMessageText(message, buttons);
+};
+
 module.exports = {
     selectEnginTranslate,
     selectSourseLanguage,
-    selectTargetLanguage
+    selectTargetLanguage,
+    selectEnginTextToSpeech
 };

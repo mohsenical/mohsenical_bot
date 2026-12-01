@@ -98,9 +98,19 @@ const backButtons = () => {
     ])
 }
 
+const selectEnginTextToSpeechBtns = () => {
+    return Markup.inlineKeyboard([
+        [
+            Markup.button.callback("Google (🎙️)", "google_text_to_speech"),
+            Markup.button.callback("Microsoft (🎙️)", "microsoft_text_to_speech"),
+        ]
+    ])
+}
+
 module.exports = {
     showMenuStartBot,
     selectEnginTranslate,
+    selectEnginTextToSpeechBtns,
     SourceLanguage,
     TargetLanguage,
     backButtons

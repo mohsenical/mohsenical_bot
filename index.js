@@ -13,6 +13,12 @@ const {
     userText
 } = require('./src/routes/translate');
 
+const {
+    googleTextToSpeechEngin,
+    microsoftTextToSpeechEngin
+} = require('./src/routes/textToSpeech');
+
+
 // Redis Client
 const { client } = require("./src/servers/redis");
 
@@ -130,6 +136,10 @@ languages.forEach(lang => {
 
 //text_to_speech menu
 bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
+
+// Text-to-Speech Engines
+bot.action('google_text_to_speech', (ctx) => googleTextToSpeechEngin(ctx));
+bot.action('microsoft_text_to_speech', (ctx) => microsoftTextToSpeechEngin(ctx));
 
 // User Text
 bot.on('text', (ctx) => userText(ctx));

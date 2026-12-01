@@ -1,27 +1,28 @@
-
 const axios = require("axios");
 
 const errors = {
     400: "پارامترهای درخواست نامعتبر هستند.",
-    402: "سرویس ترجمه در حال حاضر پاسخ‌گو نیست. لطفاً بعداً دوباره تلاش کنید یا از موتور ترجمه دیگری استفاده کنید.",
-    403: "دسترسی به سرویس ترجمه محدود شده است.",
-    404: "نتیجه‌ای برای ترجمه پیدا نشد.",
+    402: "سرویس تبدیل متن به گفتار در حال حاضر پاسخ‌گو نیست. لطفاً بعداً دوباره تلاش کنید یا از موتور تبدیل دیگری استفاده کنید.",
+    403: "دسترسی به سرویس تبدیل متن به گفتار محدود شده است.",
+    404: "نتیجه‌ای برای تبدیل متن به گفتار پیدا نشد.",
     500: "خطای داخلی سرور."
 };
 
-const translateFetched = async (engin, dataToTranslate) => {
+
+const textToSpeechFetched = async (engin, dataToConvert) => {
+    const options = {
+        method: 'post',
+        url: `https://api.one-api.ir/tts/v1/${engin}/`,
+        headers: {
+            'one-api-token': process.env.ONE_API_TOKEN,
+            'Content-Type': 'application/json'
+        },
+        timeout: 15000,
+        data: dataToConvert
+    };
+
     try {
-        const { data } = await axios.post(
-            `https://api.one-api.ir/translate/v1/${engin}/`,
-            dataToTranslate,
-            {
-                headers: {
-                    "one-api-token": process.env.ONE_API_TOKEN,
-                    "Content-Type": "application/json"
-                },
-                timeout: 15000
-            }
-        );
+        const { data } = await axios.request(options);
 
         if (data.status && data.status >= 400) {
             return {
@@ -36,7 +37,6 @@ const translateFetched = async (engin, dataToTranslate) => {
             result: data.result,
             message: null
         };
-
     } catch (error) {
         const status = error.response?.status || error.status || 500;
 
@@ -49,6 +49,6 @@ const translateFetched = async (engin, dataToTranslate) => {
                     : "خطا در برقراری ارتباط با سرویس ترجمه.")
         };
     }
-};
+}
 
-module.exports = { translateFetched };
+module.exports = { textToSpeechFetched };
