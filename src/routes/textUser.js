@@ -1,5 +1,7 @@
-const { backButtons, backButtonsTextToSpeech } = require("../components/buttons");
 const { client } = require("../servers/redis");
+const { backButtons, backButtonsTextToSpeech } = require("../components/buttons");
+const { translateFetched } = require("../utils/translatefetched");
+const { textToSpeechFetched } = require("../utils/textToSpeechFetched");
 
 exports.userText = async (ctx) => {
     try {
