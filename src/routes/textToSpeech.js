@@ -72,6 +72,7 @@ const selectLanguage = async (ctx) => {
     await ctx.reply(message);
 }
 
+module.exports = { selectVoice, selectLanguage };
 
 
 

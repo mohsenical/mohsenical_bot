@@ -16,6 +16,8 @@ const {
     googleTextToSpeechEngin,
     microsoftTextToSpeechEngin,
     enterTextToSpeech,
+    selectVoice,
+    selectLanguage,
 } = require('./src/routes/textToSpeech');
 
 const { userText } = require('./src/routes/textUser');
