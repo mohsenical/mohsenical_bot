@@ -34,5 +34,4 @@ module.exports = {
     yandexTranslateEngin,
     sourseLanguageHandeler,
     targetLanguageHandeler,
-    userText
 };
