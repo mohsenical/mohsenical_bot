@@ -1,7 +1,7 @@
 require('dotenv').config();
 const { Telegraf } = require('telegraf');
 
-const { translateHandeler } = require('./src/feature/index');
+const { translateHandeler, textToSpeechHandeler } = require('./src/feature/index');
 const { showMenuStartBot } = require('./src/components/buttons');
 
 const {
@@ -138,8 +138,8 @@ languages.forEach(lang => {
 bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
 
 // Text-to-Speech Engines
-bot.action('google_text_to_speech', (ctx) => googleTextToSpeechEngin(ctx));
-bot.action('microsoft_text_to_speech', (ctx) => microsoftTextToSpeechEngin(ctx));
+bot.action('google_text_to_speech', (ctx) => textToSpeechHandeler(ctx));
+bot.action('microsoft_text_to_speech', (ctx) => textToSpeechHandeler(ctx));
 
 // User Text
 bot.on('text', (ctx) => userText(ctx));

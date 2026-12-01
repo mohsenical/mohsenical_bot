@@ -4,6 +4,8 @@ const showMenuStartBot = () => {
     return Markup.inlineKeyboard([
         [
             Markup.button.callback('Translator (ترجمه)', 'translate'),
+        ],
+        [
             Markup.button.callback('تبدیل متن به ویس (🎙️)', 'text_to_speech'),
         ],
         [
