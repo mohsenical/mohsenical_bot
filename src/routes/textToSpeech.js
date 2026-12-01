@@ -5,7 +5,7 @@ const { client } = require("../servers/redis");
 exports.googleTextToSpeechEngin = (ctx) =>
     selectTextToSpeechLanguage(ctx, client, "زبان موردنظر خود را انتخاب کنید (🖥)", allLanguagesTextToSpeech());
 
-exports.textToSpeechHandeler = (ctx) =>
+exports.enterTextToSpeech = (ctx) =>
     selectEnginTextToSpeech(ctx, client, "متنی که میخواهید به صدا تبدیل شود را وارد کنید (🎙)", backButtonsTextToSpeech());
 
 exports.microsoftTextToSpeechEngin = (ctx) =>
