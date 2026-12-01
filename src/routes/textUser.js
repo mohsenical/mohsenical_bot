@@ -91,9 +91,9 @@ exports.userText = async (ctx) => {
 
                     const { result } = await translateFetched(enginToUse, dataToTextToSpeech);
 
+                    log("Text-to-Speech Result:", result);
+
                     ctx.replyWithAudio({ source: Buffer.from(result, 'base64'), filename: 'output.mp3' }, backButtonsTextToSpeech());
-
-
 
                 } else if (enginToUse === "microsoft") {
                     const dataToTextToSpeech = {
@@ -102,9 +102,6 @@ exports.userText = async (ctx) => {
                     };
                 }
 
-                // await textToSpeechFetched(enginToUse, dataToTextToSpeech);
-
-                return ctx.reply("متن شما با موفقیت به صدا تبدیل شد.", backButtonsTextToSpeech());
             } catch (error) {
                 console.error("Error in userTextToSpeech:", error);
                 return ctx.reply("متأسفانه در پردازش متن به صدا مشکلی پیش آمد. لطفاً دوباره تلاش کنید.", backButtonsTextToSpeech());
