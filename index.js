@@ -147,7 +147,7 @@ bot.action('google_text_to_speech', (ctx) => googleTextToSpeechEngin(ctx));
 bot.action('microsoft_text_to_speech', (ctx) => microsoftTextToSpeechEngin(ctx));
 
 languages.forEach(lang => {
-    bot.action(`${lang}_TextToSpeech`, (ctx) => selectTextToSpeechLanguage(ctx, client, "متنی که میخواهید به صدا تبدیل شود را وارد کنید.", allLanguagesTextToSpeech()));
+    bot.action(`${lang}_TextToSpeech`, (ctx) => textToSpeechHandeler(ctx));
 });
 
 bot.on('text', (ctx) => userText(ctx));
