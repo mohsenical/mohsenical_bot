@@ -4,4 +4,8 @@ const translateHandeler = (ctx) => {
     ctx.editMessageText("مترجم هوشمند شما؛ همیشه آماده، همیشه همراه :)", selectEnginTranslate())
 }
 
-module.exports = { translateHandeler }
+const textToSpeechHandeler = (ctx) => {
+    ctx.editMessageText("🎙️ تبدیل متن به ویس")
+}
+
+module.exports = { translateHandeler, textToSpeechHandeler }

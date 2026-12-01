@@ -128,6 +128,11 @@ languages.forEach(lang => {
     bot.action(`${lang}_Source`, (ctx) => sourseLanguageHandeler(ctx));
 });
 
+//text_to_speech menu
+bot.action('text_to_speech', (ctx) => {
+    return ctx.editMessageText(`🎙️ تبدیل متن به ویس`)
+})
+
 // User Text
 bot.on('text', (ctx) => userText(ctx));
 
