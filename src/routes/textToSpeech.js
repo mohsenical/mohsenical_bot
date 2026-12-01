@@ -18,6 +18,9 @@ exports.userTextToSpeech = async (ctx) => {
             client.get(`user:${chatId}:actionTextToSpeech`)
         ]);
 
+        console.log(engin);
+
+
         if (!engin) {
             return ctx.reply("لطفاً ابتدا موتور تبدیل متن به صدا را انتخاب کنید.", backButtonsTextToSpeech());
         }
