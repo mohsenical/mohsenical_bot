@@ -138,8 +138,8 @@ languages.forEach(lang => {
 bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
 
 // Text-to-Speech Engines
-bot.action('google_text_to_speech', (ctx) => textToSpeechHandeler(ctx));
-bot.action('microsoft_text_to_speech', (ctx) => textToSpeechHandeler(ctx));
+bot.action('google_text_to_speech', (ctx) => googleTextToSpeechEngin(ctx));
+bot.action('microsoft_text_to_speech', (ctx) => microsoftTextToSpeechEngin(ctx));
 
 // User Text
 bot.on('text', (ctx) => userText(ctx));

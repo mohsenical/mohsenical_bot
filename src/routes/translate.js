@@ -35,7 +35,7 @@ const userText = async (ctx) => {
         const chatId = ctx.chat.id;
 
         const [engin, sourseLang, TargetLang] = await Promise.all([
-            client.get(`user:${chatId}:action`),
+            client.get(`user:${chatId}:actionTranslate`),
             client.get(`user:${chatId}:sourseLang`),
             client.get(`user:${chatId}:targetLang`)
         ]);
