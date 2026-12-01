@@ -5,6 +5,7 @@ const selectEnginTranslate = async (ctx, client, message, buttons) => {
     const chatId = ctx.chat.id;
     const command = ctx.callbackQuery.data;
 
+    await client.set(`user:${chatId}:action`, "translate");
     await client.set(`user:${chatId}:actionTranslate`, command);
 
     return ctx.editMessageText(message, buttons);
@@ -45,6 +46,7 @@ const selectEnginTextToSpeech = async (ctx, client, message, buttons) => {
     const chatId = ctx.chat.id;
     const command = ctx.callbackQuery.data;
 
+    await client.set(`user:${chatId}:action`, "text_to_speech");
     await client.set(`user:${chatId}:actionTextToSpeech`, command);
 
     return ctx.editMessageText(message, buttons);

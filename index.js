@@ -10,14 +10,14 @@ const {
     yandexTranslateEngin,
     sourseLanguageHandeler,
     targetLanguageHandeler,
-    userText
 } = require('./src/routes/translate');
 
 const {
     googleTextToSpeechEngin,
     microsoftTextToSpeechEngin,
-    userTextToSpeech
 } = require('./src/routes/textToSpeech');
+
+const { userText } = require('./src/routes/textUser');
 
 
 // Redis Client
@@ -145,7 +145,7 @@ bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
 bot.action('google_text_to_speech', (ctx) => googleTextToSpeechEngin(ctx));
 bot.action('microsoft_text_to_speech', (ctx) => microsoftTextToSpeechEngin(ctx));
 
-bot.on('text', (ctx) => userTextToSpeech(ctx));
+bot.on('text', (ctx) => userText(ctx));
 
 
 module.exports = bot;
