@@ -82,10 +82,19 @@ exports.userText = async (ctx) => {
 
                     ctx.editMessageText("لطفا زبان مورد نظر برای تبدیل متن به صدا را انتخاب کنید.", allLanguagesTextToSpeech());
 
+                    const selectedLanguage = await client.get(`user:${chatId}:selectedLanguage`);
+
                     const dataToTextToSpeech = {
-                        lang: "en",
+                        lang: selectedLanguage.split("_")[0],
                         text: userText
                     };
+
+                    const { result } = await translateFetched(enginToUse, dataToTextToSpeech);
+
+                    ctx.replyWithAudio({ source: Buffer.from(result, 'base64'), filename: 'output.mp3' }, backButtonsTextToSpeech());
+
+
+
                 } else if (enginToUse === "microsoft") {
                     const dataToTextToSpeech = {
                         voice: "sample_text",

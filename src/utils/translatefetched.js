@@ -1,7 +1,7 @@
 
 const axios = require("axios");
 
-const errors = {
+const errorsTranslate = {
     400: "پارامترهای درخواست نامعتبر هستند.",
     402: "سرویس ترجمه در حال حاضر پاسخ‌گو نیست. لطفاً بعداً دوباره تلاش کنید یا از موتور ترجمه دیگری استفاده کنید.",
     403: "دسترسی به سرویس ترجمه محدود شده است.",
@@ -28,7 +28,7 @@ const translateFetched = async (engin, dataToTranslate) => {
             return {
                 status: data.status,
                 result: null,
-                message: errors[data.status] || "خطای نامشخص در سرویس ترجمه."
+                message: errorsTranslate[data.status] || "خطای نامشخص در سرویس ترجمه."
             };
         }
 
@@ -44,7 +44,7 @@ const translateFetched = async (engin, dataToTranslate) => {
         return {
             status,
             result: null,
-            message: errors[status] ||
+            message: errorsTranslate[status] ||
                 (error.code === "ECONNABORTED"
                     ? "زمان درخواست به پایان رسید. لطفاً دوباره تلاش کنید."
                     : "خطا در برقراری ارتباط با سرویس ترجمه.")
