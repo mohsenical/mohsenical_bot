@@ -7,6 +7,28 @@ const { textToSpeechFetched } = require("../utils/textToSpeechFetched");
 
 const activeUsers = new Set();
 
+const voices = {
+    fa: {
+        male: "fa-IR-FaridNeural",
+        female: "fa-IR-DilaraNeural"
+    },
+    en: {
+        male: "en-US-GuyNeural",
+        female: "en-US-JennyNeural"
+    }
+};
+
+const languages = {
+    fa_Persian: {
+        code: "fa",
+        lang: "fa-IR"
+    },
+    en_English: {
+        code: "en",
+        lang: "en-US"
+    }
+};
+
 exports.userText = async (ctx) => {
     try {
 
