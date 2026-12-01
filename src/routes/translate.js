@@ -53,14 +53,14 @@ const userText = async (ctx) => {
         const result = await translateFetched(engin, dataToTranslate);
 
         if (result.status === 200) {
+            await client.del(`user:${chatId}:actionTranslate`);
+            await client.del(`user:${chatId}:sourseLang`);
+            await client.del(`user:${chatId}:targetLang`);
+
             return ctx.reply(
                 `متن ترجمه‌شده:\n\n${result.result}`,
                 backButtons()
             );
-
-            await client.del(`user:${chatId}:actionTranslate`);
-            await client.del(`user:${chatId}:sourseLang`);
-            await client.del(`user:${chatId}:targetLang`);
         }
 
         return ctx.reply(`خطا: ${result.message}`, backButtons());
