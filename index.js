@@ -15,7 +15,8 @@ const {
 
 const {
     googleTextToSpeechEngin,
-    microsoftTextToSpeechEngin
+    microsoftTextToSpeechEngin,
+    userTextToSpeech
 } = require('./src/routes/textToSpeech');
 
 
@@ -134,6 +135,9 @@ languages.forEach(lang => {
     bot.action(`${lang}_Source`, (ctx) => sourseLanguageHandeler(ctx));
 });
 
+// User Text
+bot.on('text', (ctx) => userText(ctx));
+
 //text_to_speech menu
 bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
 
@@ -141,7 +145,7 @@ bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
 bot.action('google_text_to_speech', (ctx) => googleTextToSpeechEngin(ctx));
 bot.action('microsoft_text_to_speech', (ctx) => microsoftTextToSpeechEngin(ctx));
 
-// User Text
-bot.on('text', (ctx) => userText(ctx));
+bot.on('text', (ctx) => userTextToSpeech(ctx));
+
 
 module.exports = bot;
