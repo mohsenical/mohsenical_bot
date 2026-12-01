@@ -143,23 +143,6 @@ languages.forEach(lang => {
 // User Text
 bot.on('text', (ctx) => userText(ctx));
 
-// ================================
-// TTS 
-// ================================
-
-
-//text_to_speech menu
-bot.action('text_to_speech', (ctx) => textToSpeechHandeler(ctx));
-
-// Text-to-Speech Engines
-bot.action(["manVoice", "womanVoice"], async (ctx) => selectVoice(ctx));
-
-bot.action(["fa_Persian", "en_English"], async (ctx) => selectLanguage(ctx));
-
-languages.forEach(lang => {
-    bot.action(`${lang}_TextToSpeech`, (ctx) => enterTextToSpeech(ctx));
-});
-
 bot.on('text', (ctx) => userText(ctx));
 
 bot.catch((error, ctx) => {

@@ -5,9 +5,9 @@ const showMenuStartBot = () => {
         [
             Markup.button.callback('Translator (ترجمه)', 'translate'),
         ],
-        [
-            Markup.button.callback('تبدیل متن به ویس (🎙️)', 'text_to_speech'),
-        ],
+        // [
+        //Markup.button.callback('تبدیل متن به ویس (🎙️)', 'text_to_speech'),
+        // ],
         [
             Markup.button.callback('درباره من (👤)', 'about_me'),
             Markup.button.callback('راهنمای ربات (❓)', 'help_me')
@@ -96,54 +96,6 @@ const backButtons = () => {
         ],
         [
             Markup.button.callback('Translator (ترجمه)', 'translate'),
-        ]
-    ])
-}
-
-const selectEnginTextToSpeechBtns = () => {
-    return Markup.inlineKeyboard([
-        [
-            Markup.button.callback("صدای مرد", "manVoice"),
-            Markup.button.callback("صدای زن", "womanVoice"),
-        ]
-    ])
-}
-
-const backButtonsTextToSpeech = () => {
-    return Markup.inlineKeyboard([
-        [
-            Markup.button.callback("بازگشت (⬅️)", "text_to_speech"),
-            Markup.button.callback("بیشتر بخوانید (❓)", "help_me"),
-        ]
-    ])
-}
-
-const allLanguagesTextToSpeech = () => {
-    return Markup.inlineKeyboard([
-        [
-            Markup.button.callback("فارسی (🇮🇷)", "fa_TextToSpeech"),
-            Markup.button.callback("انگلیسی (🇺🇸)", "en_TextToSpeech"),
-            Markup.button.callback("عربی (🇸🇦)", "ar_TextToSpeech"),
-        ],
-        [
-            Markup.button.callback("پرتغالی (🇵🇹)", "pt_TextToSpeech"),
-            Markup.button.callback("فرانسوی (🇫🇷)", "fr_TextToSpeech"),
-            Markup.button.callback("آلمانی (🇩🇪)", "de_TextToSpeech"),
-        ],
-        [
-            Markup.button.callback("اسپانیایی (🇪🇸)", "es_TextToSpeech"),
-            Markup.button.callback("روسی (🇷🇺)", "ru_TextToSpeech"),
-            Markup.button.callback("ایتالیایی (🇮🇹)", "it_TextToSpeech"),
-        ],
-        [
-            Markup.button.callback("چینی (🇨🇳)", "zh_TextToSpeech"),
-            Markup.button.callback("ژاپنی (🇯🇵)", "ja_TextToSpeech"),
-            Markup.button.callback("کره‌ای (🇰🇷)", "ko_TextToSpeech"),
-        ],
-        [
-            Markup.button.callback("هندی (🇮🇳)", "hi_TextToSpeech"),
-            Markup.button.callback("ترکی (🇹🇷)", "tr_TextToSpeech"),
-            Markup.button.callback("هلندی (🇳🇱)", "nl_TextToSpeech"),
         ]
     ])
 }
