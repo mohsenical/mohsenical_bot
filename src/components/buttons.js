@@ -103,10 +103,7 @@ const backButtons = () => {
 module.exports = {
     showMenuStartBot,
     selectEnginTranslate,
-    selectEnginTextToSpeechBtns,
     SourceLanguage,
     TargetLanguage,
     backButtons,
-    backButtonsTextToSpeech,
-    allLanguagesTextToSpeech
 }

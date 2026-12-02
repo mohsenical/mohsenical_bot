@@ -12,13 +12,6 @@ const {
     targetLanguageHandeler,
 } = require('./src/routes/translate');
 
-const {
-    googleTextToSpeechEngin,
-    microsoftTextToSpeechEngin,
-    enterTextToSpeech,
-    selectVoice,
-    selectLanguage,
-} = require('./src/routes/textToSpeech');
 
 const { userText } = require('./src/routes/textUser');
 

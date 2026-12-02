@@ -5,7 +5,7 @@ const { translateFetched } = require("../utils/translatefetched");
 
 exports.userText = async (ctx) => {
     try {
-        const chatId = ctx.chat.id;
+        const chatId = ctx.chat.id
         try {
             const userText = ctx.message.text;
             const chatId = ctx.chat.id;
