@@ -3,8 +3,6 @@ const { client } = require("../servers/redis");
 const { backButtons } = require("../components/buttons");
 const { translateFetched } = require("../utils/translatefetched");
 
-const activeUsers = new Set();
-
 exports.userText = async (ctx) => {
     try {
         const chatId = ctx.chat.id;
